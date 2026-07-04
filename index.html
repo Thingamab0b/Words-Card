@@ -1,0 +1,1411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>北师大高中 Unit 1-3 单词卡</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-soft: #edefff;
+      --text: #1f2430;
+      --muted: #5d6475;
+      --line: #d9dde8;
+      --primary: #4255ff;
+      --primary-dark: #2737c9;
+      --green: #18a058;
+      --red: #d94747;
+      --yellow: #ffcd1f;
+      --shadow: 0 14px 35px rgba(31, 36, 48, 0.12);
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      height: 42px;
+      margin: 12px 12px 0;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .section-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin: 22px 8px 10px;
+    }
+
+    .unit-list, .mode-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .unit-btn, .mode-btn {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      border-radius: var(--radius);
+      color: var(--text);
+      background: transparent;
+      padding: 10px 12px;
+      text-align: left;
+      border: 1px solid transparent;
+    }
+
+    .unit-btn.parent {
+      font-weight: 800;
+    }
+
+    .unit-btn.child {
+      margin-left: 18px;
+      width: calc(100% - 18px);
+      min-height: 36px;
+      padding: 8px 10px;
+      color: var(--muted);
+      position: relative;
+    }
+
+    .unit-btn.child::before {
+      content: "";
+      position: absolute;
+      left: -10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #dfe3ee;
+      border-radius: 2px;
+    }
+
+    .unit-btn.child.active {
+      color: var(--primary-dark);
+    }
+
+    .unit-btn:hover, .mode-btn:hover {
+      background: #f0f2f8;
+    }
+
+    .unit-btn.active, .mode-btn.active {
+      background: var(--surface-soft);
+      border-color: #cbd1ff;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .count-pill {
+      color: var(--muted);
+      background: #eef0f6;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      min-width: 34px;
+      text-align: center;
+    }
+
+    .unit-btn.active .count-pill {
+      background: #dfe3ff;
+      color: var(--primary-dark);
+    }
+
+    .stats-panel {
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .stat-row strong {
+      color: var(--text);
+    }
+
+    .main {
+      padding: 28px;
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .title-wrap h2 {
+      font-size: 28px;
+      line-height: 1.15;
+      margin: 0 0 6px;
+    }
+
+    .title-wrap p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .top-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .inline-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .study-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      width: fit-content;
+      background: #e9ecf5;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .tab-btn {
+      height: 38px;
+      min-width: 88px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: 0 4px 14px rgba(31, 36, 48, 0.08);
+    }
+
+    .control {
+      height: 40px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 0 12px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .primary-btn {
+      height: 44px;
+      padding: 0 18px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: var(--radius);
+      font-weight: 800;
+    }
+
+    .primary-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .secondary-btn {
+      height: 44px;
+      padding: 0 16px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-weight: 700;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .study-area {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card-stage {
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .progress-line {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .bar {
+      height: 8px;
+      background: #e4e7f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: var(--primary);
+      border-radius: inherit;
+      transition: width 180ms ease;
+    }
+
+    .flashcard {
+      min-height: 360px;
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(217, 221, 232, 0.75);
+      padding: 34px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 22px;
+    }
+
+    .flashcard.test-mode {
+      min-height: 430px;
+      box-shadow: none;
+      border: 2px solid #dfe3ff;
+      background: linear-gradient(180deg, #ffffff 0%, #f8f9ff 100%);
+    }
+
+    .flashcard.test-mode .prompt {
+      align-content: start;
+      justify-items: stretch;
+      text-align: left;
+      min-height: 112px;
+    }
+
+    .flashcard.test-mode .prompt-term {
+      font-size: clamp(28px, 4.5vw, 46px);
+      line-height: 1.15;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .prompt {
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      text-align: center;
+      gap: 18px;
+      min-height: 190px;
+      word-break: break-word;
+    }
+
+    .prompt-term {
+      font-size: clamp(34px, 6vw, 58px);
+      line-height: 1.08;
+      font-weight: 800;
+    }
+
+    .prompt-term.long {
+      font-size: clamp(22px, 4vw, 34px);
+      line-height: 1.35;
+      max-width: 860px;
+    }
+
+    .pos-chip {
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: #eef0ff;
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .answer {
+      min-height: 36px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .answer.revealed {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .flashcard.test-mode .answer {
+      font-size: 15px;
+      min-height: 24px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .options-grid[hidden] {
+      display: none;
+    }
+
+    .option-btn {
+      min-height: 74px;
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--text);
+      padding: 12px 14px;
+      text-align: left;
+      line-height: 1.35;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(31, 36, 48, 0.05);
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: #f7f8ff;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: #eef0ff;
+    }
+
+    .option-btn.correct-option {
+      border-color: var(--green);
+      background: #edf9f2;
+      color: #0d6b3a;
+    }
+
+    .option-btn.wrong-option {
+      border-color: var(--red);
+      background: #fff1f1;
+      color: #a12f2f;
+    }
+
+    .feedback {
+      min-height: 28px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .feedback.good {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .feedback.bad {
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    .answer-input {
+      width: 100%;
+      height: 52px;
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 14px;
+      background: #fff;
+      outline: none;
+    }
+
+    .answer-input:focus {
+      border-color: var(--primary);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .actions[hidden], .answer-toggle[hidden] {
+      display: none !important;
+    }
+
+    .grade-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .answer-toggle {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .switch {
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      background: #cfd4e2;
+      padding: 3px;
+      display: inline-flex;
+      align-items: center;
+      transition: background 160ms ease;
+    }
+
+    .switch span {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(31, 36, 48, 0.22);
+      transition: transform 160ms ease;
+    }
+
+    .answer-toggle input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .answer-toggle input:checked + .switch {
+      background: var(--primary);
+    }
+
+    .answer-toggle input:checked + .switch span {
+      transform: translateX(20px);
+    }
+
+    .grade-btn {
+      height: 44px;
+      width: 128px;
+      border-radius: var(--radius);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .wrong {
+      background: var(--red);
+    }
+
+    .soft-wrong {
+      width: 128px;
+      height: 40px;
+      border-radius: var(--radius);
+      background: #fff;
+      border: 1px solid #e5a8a8;
+      color: #9a3a3a;
+      font-weight: 800;
+    }
+
+    .soft-wrong:hover {
+      background: #fff5f5;
+      border-color: #d98a8a;
+    }
+
+    .correct {
+      background: var(--green);
+    }
+
+    .side-panel {
+      display: grid;
+      gap: 14px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .metric {
+      background: #f7f8fc;
+      border-radius: var(--radius);
+      padding: 12px;
+      min-height: 72px;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .metric strong {
+      font-size: 22px;
+    }
+
+    .wrong-list {
+      display: grid;
+      gap: 8px;
+      max-height: 286px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .wrong-item {
+      display: grid;
+      gap: 3px;
+      background: #fff5f5;
+      border: 1px solid #ffd6d6;
+      border-radius: var(--radius);
+      padding: 9px 10px;
+      font-size: 14px;
+    }
+
+    .wrong-item strong {
+      color: var(--red);
+    }
+
+    .word-table {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .table-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .search {
+      width: min(280px, 100%);
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 12px;
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: var(--primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 16px;
+      border-bottom: 1px solid #edf0f6;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      background: #fafbfe;
+    }
+
+    tbody tr:hover {
+      background: #f7f8ff;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 980px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        display: none;
+      }
+
+      .sidebar.open {
+        display: block;
+      }
+
+      .study-area {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .main {
+        padding: 18px;
+      }
+
+      .flashcard {
+        min-height: 330px;
+        padding: 22px;
+      }
+
+      .title-wrap h2 {
+        font-size: 23px;
+      }
+
+      .actions, .grade-actions, .controls {
+        width: 100%;
+      }
+
+      .study-tabs {
+        width: 100%;
+      }
+
+      .tab-btn {
+        flex: 1;
+      }
+
+      .primary-btn, .secondary-btn {
+        flex: 1;
+      }
+
+      .grade-btn {
+        width: min(128px, calc((100vw - 68px) / 2));
+        min-width: 104px;
+      }
+
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .table-head {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .toolbar-group, .mode-list {
+        width: 100%;
+      }
+
+      th:nth-child(5), td:nth-child(5) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <button class="mobile-menu-btn" id="sidebarToggle">章节与统计</button>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">Q</div>
+        <h1>北师大高中<br />Unit 1-3</h1>
+      </div>
+
+      <div class="section-label">单元 / 章节</div>
+      <div class="unit-list" id="unitList"></div>
+
+      <div class="stats-panel">
+        <div class="stat-row"><span>累计正确率</span><strong id="overallRate">0%</strong></div>
+        <div class="stat-row"><span>累计练习</span><strong id="overallTotal">0</strong></div>
+        <div class="stat-row"><span>本次错词</span><strong id="wrongCount">0</strong></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="title-wrap">
+          <h2 id="pageTitle">全部词汇</h2>
+          <p id="pageSubtitle">0 个词 · 随机练习</p>
+          <div class="top-meta">
+            <span class="inline-label">练习模式</span>
+            <div class="mode-list" style="grid-template-columns: repeat(2, minmax(96px, 1fr));">
+              <button class="mode-btn active" data-direction="en-cn">英译中 <span>→</span></button>
+              <button class="mode-btn" data-direction="cn-en">中译英 <span>→</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <select id="orderSelect" class="control" aria-label="出题顺序">
+            <option value="random">随机出题</option>
+            <option value="order">顺序出题</option>
+          </select>
+          <button class="secondary-btn" id="resetSessionBtn">重开本次</button>
+        </div>
+      </header>
+
+      <section class="study-area">
+        <div class="card-stage">
+          <div class="study-tabs" role="tablist" aria-label="学习模式">
+            <button class="tab-btn active" data-mode="study" role="tab" aria-selected="true">学习</button>
+            <button class="tab-btn" data-mode="test" role="tab" aria-selected="false">测试</button>
+          </div>
+
+          <div class="progress-line">
+            <div class="bar"><span id="progressBar"></span></div>
+            <span id="progressText">0 / 0</span>
+          </div>
+
+          <article class="flashcard">
+            <div class="card-meta">
+              <span id="cardUnit">Unit</span>
+              <span id="cardNumber">#</span>
+            </div>
+            <div class="prompt">
+              <div class="prompt-term" id="promptTerm">准备开始</div>
+              <div class="answer" id="answerText">选择章节后开始练习</div>
+            </div>
+            <div class="options-grid" id="optionsGrid" hidden></div>
+            <div class="feedback" id="feedbackText"></div>
+            <label class="answer-toggle" id="studyToggle">
+              <span>显示答案</span>
+              <input id="showAnswerToggle" type="checkbox" />
+              <span class="switch" aria-hidden="true"><span></span></span>
+            </label>
+            <div class="actions" id="studyActions">
+              <div class="grade-actions">
+                <button class="grade-btn wrong" id="wrongBtn">不认识</button>
+                <button class="grade-btn correct" id="correctBtn">认识</button>
+              </div>
+            </div>
+            <div class="actions" id="testActions" hidden>
+              <button class="soft-wrong" id="dontKnowBtn">不认识</button>
+            </div>
+          </article>
+        </div>
+
+        <aside class="side-panel">
+          <section class="panel">
+            <h3>本次</h3>
+            <div class="metric-grid">
+              <div class="metric"><span>正确率</span><strong id="sessionRate">0%</strong></div>
+              <div class="metric"><span>已完成</span><strong id="sessionDone">0</strong></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h3>错词复习</h3>
+            <div class="wrong-list" id="wrongList"></div>
+            <button class="secondary-btn" id="reviewWrongBtn" style="width:100%; margin-top:12px;">复习本次错词</button>
+          </section>
+        </aside>
+      </section>
+
+      <section class="word-table">
+        <div class="table-head">
+          <strong>词汇表</strong>
+          <input id="searchInput" class="search" placeholder="搜索英文或中文" />
+        </div>
+        <div style="overflow:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:130px;">单元/章节</th>
+                <th>英文</th>
+                <th style="width:110px;">词性</th>
+                <th>中文</th>
+                <th style="width:100px;">累计</th>
+              </tr>
+            </thead>
+            <tbody id="wordRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const WORDS = [{"id": "Unit 1-1", "unit": "Unit 1", "book": "必修一", "number": 1, "english": "senior", "query": "senior", "chinese_textbook": "较 高 的，高 级 的", "page": 108, "pos": "adj. / n.", "phonetic": "/ˈsiːnjə(r)/", "chinese": "年龄大些的；老，年长的", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 1-2", "unit": "Unit 1", "book": "必修一", "number": 2, "english": "secondary", "query": "secondary", "chinese_textbook": "中等教育;中级的；次要的 ©", "page": 108, "pos": "adj. / n.", "phonetic": "/ˈsɛkənd(ə)ɹɪ/", "chinese": "（教育）中等的，中学的；次要的， 第二位的", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 1-3", "unit": "Unit 1", "book": "必修一", "number": 3, "english": "stressful", "query": "stressful", "chinese_textbook": "充满压力的，紧张的", "page": 108, "pos": "adj.", "phonetic": "/ˈstɹɛsfəl/", "chinese": "紧张的，压力大的；有压力的", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 1-4", "unit": "Unit 1", "book": "必修一", "number": 4, "english": "challenging", "query": "challenging", "chinese_textbook": "富有挑战性的", "page": 108, "pos": "adj. / v.", "phonetic": "/ˈtʃæləndʒɪŋ/", "chinese": "富于挑战性的，困难而有趣的；挑衅的，不赞同的", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 1-5", "unit": "Unit 1", "book": "必修一", "number": 5, "english": "differ", "query": "differ", "chinese_textbook": "不同，不一样，有区别", "page": 108, "pos": "v.", "phonetic": "/ˈdɪfə/", "chinese": "不同于；意见有分歧", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 1-6", "unit": "Unit 1", "book": "必修一", "number": 6, "english": "previous", "query": "previous", "chinese_textbook": "以前的，先前的", "page": 108, "pos": "adj. / n.", "phonetic": "/ˈpɹiːvɪəs/", "chinese": "以前的，先前的；（时间或顺序上）稍前的", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 1-7", "unit": "Unit 1", "book": "必修一", "number": 7, "english": "dynamic", "query": "dynamic", "chinese_textbook": "充满活力的；精力充沛的", "page": 108, "pos": "adj. / n.", "phonetic": "/daɪˈnæ.mɪk/", "chinese": "充满活力的，精力充沛的；动态的，发展变化的", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 1-8", "unit": "Unit 1", "book": "必修一", "number": 8, "english": "campus", "query": "campus", "chinese_textbook": "校园", "page": 108, "pos": "n.", "phonetic": "/ˈkæmpəs/", "chinese": "（大学或学院的）校园；大学生活", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 1-9", "unit": "Unit 1", "book": "必修一", "number": 9, "english": "schedule", "query": "schedule nm", "chinese_textbook": "日程表，计划表", "page": 108, "pos": "", "phonetic": "", "chinese": "日程表，计划表", "source": "教材Excel", "section": "Topic Talk"}, {"id": "Unit 1-10", "unit": "Unit 1", "book": "必修一", "number": 10, "english": "expectation", "query": "expectation", "chinese_textbook": "期待；预料预期", "page": 108, "pos": "n.", "phonetic": "/ɛkspɛkˈteɪʃən/", "chinese": "期待，预期；期望，指望", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 1-11", "unit": "Unit 1", "book": "必修一", "number": 11, "english": "confidence", "query": "confidence", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 108, "pos": "n.", "phonetic": "/ˈkɒnfɪdəns/", "chinese": "自信，信心；信任，信赖", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 1-12", "unit": "Unit 1", "book": "必修一", "number": 12, "english": "competence", "query": "competence", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 108, "pos": "n.", "phonetic": "/ˈkɒmpətəns/", "chinese": "能力，胜任；权限，管辖权", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 1-13", "unit": "Unit 1", "book": "必修一", "number": 13, "english": "chapter", "query": "chapter", "chinese_textbook": "一段时期;章节", "page": 108, "pos": "n. / v.", "phonetic": "/ˈt͡ʃæptə/", "chinese": "章，回，篇；阶段，时期", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 1-14", "unit": "Unit 1", "book": "必修一", "number": 14, "english": "all in all", "query": "all in all", "chinese_textbook": "总而言之，总的来说", "page": 108, "pos": "n. / adv.", "phonetic": "", "chinese": "总的来说；总而言之", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 1-15", "unit": "Unit 1", "book": "必修一", "number": 15, "english": "apartment", "query": "apartment", "chinese_textbook": "公寓套房", "page": 108, "pos": "n.", "phonetic": "/əˈpɑːt.mənt/", "chinese": "公寓套房；（总统等要人的）房间，套间", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-16", "unit": "Unit 1", "book": "必修一", "number": 16, "english": "am", "query": "am", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 108, "pos": "v. / n.", "phonetic": "[e̞m]", "chinese": "是（be 的第一人称单数现在时）；abbr. 上午（同 a.m.）", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-17", "unit": "Unit 1", "book": "必修一", "number": 17, "english": "shift", "query": "shift", "chinese_textbook": "〈工厂、医院等轮班制的)当班时间", "page": 108, "pos": "v. / n.", "phonetic": "/ʃɪft/", "chinese": "（使）移动，（使）转移；（使）转换到（另一个人或另一事物）", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-18", "unit": "Unit 1", "book": "必修一", "number": 18, "english": "pressure", "query": "pressure", "chinese_textbook": "压力", "page": 108, "pos": "n. / v.", "phonetic": "[ˈpɹɛʃ.ə(ɹ)]", "chinese": "压力，挤压；（气体或液体形成的）压力，压强", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-19", "unit": "Unit 1", "book": "必修一", "number": 19, "english": "leisure", "query": "leisure", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 108, "pos": "n. / adj.", "phonetic": "/ˈliːʒə(ɹ)/", "chinese": "闲暇，业余时间；休闲活动", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-20", "unit": "Unit 1", "book": "必修一", "number": 20, "english": "recover", "query": "recover", "chinese_textbook": "恢复健康，康复", "page": 108, "pos": "v. / n.", "phonetic": "/ɹɪˈkʌvə/", "chinese": "恢复（健康，精神，体力）；康复，复原（be recovered）", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-21", "unit": "Unit 1", "book": "必修一", "number": 21, "english": "injury", "query": "injury", "chinese_textbook": "伤，损害", "page": 108, "pos": "n.", "phonetic": "/ˈɪn.dʒə.ɹi/", "chinese": "（身体上的）伤，损害；（对感情的）伤害，挫伤", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-22", "unit": "Unit 1", "book": "必修一", "number": 22, "english": "plus", "query": "plus", "chinese_textbook": "有利的，好的；. i", "page": 108, "pos": "prep. / adj. / n. / conj.", "phonetic": "/plʌs/", "chinese": "加；外加，而且", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-23", "unit": "Unit 1", "book": "必修一", "number": 23, "english": "unfortunately", "query": "unfortunately", "chinese_textbook": "不幸地；令人遗憾地；带* 号的词为《普通高中英语课程标准(2017 年版)", "page": 108, "pos": "adv.", "phonetic": "/ʌnˈfɔːtjʊnətli/", "chinese": "不幸地，遗憾地；不恰当地，不合适地", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-24", "unit": "Unit 1", "book": "必修一", "number": 24, "english": "challenge", "query": "challenge", "chinese_textbook": "挑战；具有挑战性的事物；证", "page": 108, "pos": "n. / v.", "phonetic": "/ˈtʃæl.əndʒ/", "chinese": "挑战，难题；挑战书，比赛邀请", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-25", "unit": "Unit 1", "book": "必修一", "number": 25, "english": "arise", "query": "arise", "chinese_textbook": "妈【〔问题或困难)出现，发生", "page": 108, "pos": "v.", "phonetic": "/əˈɹaɪz/", "chinese": "产生，出现；起源（于），由……引出", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-26", "unit": "Unit 1", "book": "必修一", "number": 26, "english": "lifestyle", "query": "lifestyle", "chinese_textbook": "生活方式", "page": 108, "pos": "n.", "phonetic": "", "chinese": "生活方式；保健的", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-27", "unit": "Unit 1", "book": "必修一", "number": 27, "english": "chat", "query": "chat", "chinese_textbook": "闲谈，聊天", "page": 108, "pos": "v. / n.", "phonetic": "", "chinese": "闲聊，聊天；鸣禽", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-28", "unit": "Unit 1", "book": "必修一", "number": 28, "english": "surf", "query": "surf", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 108, "pos": "v. / n.", "phonetic": "", "chinese": "上网；冲浪", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-29", "unit": "Unit 1", "book": "必修一", "number": 29, "english": "voluntary", "query": "voluntary", "chinese_textbook": "志愿的；服务的；自愿的", "page": 108, "pos": "adj. / n.", "phonetic": "", "chinese": "自愿的，自发的，主动的；（机构或组织）志愿的，义务性的", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-30", "unit": "Unit 1", "book": "必修一", "number": 30, "english": "engine", "query": "engine", "chinese_textbook": "引擎", "page": 108, "pos": "n.", "phonetic": "", "chinese": "发动机，引擎；机车，火车头", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-31", "unit": "Unit 1", "book": "必修一", "number": 31, "english": "search engine", "query": "search engine", "chinese_textbook": "搜索引擎", "page": 108, "pos": "", "phonetic": "", "chinese": "搜索引擎：用于搜索数据的计算机软件；搜索引擎", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-32", "unit": "Unit 1", "book": "必修一", "number": 32, "english": "definitely", "query": "definitely", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 108, "pos": "adv.", "phonetic": "", "chinese": "肯定地，当然；明确地，确定地", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-33", "unit": "Unit 1", "book": "必修一", "number": 33, "english": "teen", "query": "teen", "chinese_textbook": "少年，十几岁的孩子", "page": 108, "pos": "n. / adj.", "phonetic": "", "chinese": "十几岁，青少年时期（指从13岁到19岁）；（青）少年，十几岁的孩子", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-34", "unit": "Unit 1", "book": "必修一", "number": 34, "english": "laptop", "query": "laptop", "chinese_textbook": "笔记本电脑，便携式电脑", "page": 108, "pos": "n.", "phonetic": "", "chinese": "膝上型计算机；笔记本电脑", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-35", "unit": "Unit 1", "book": "必修一", "number": 35, "english": "digital drdssty", "query": "digital drdssty", "chinese_textbook": "数字的，数码的", "page": 108, "pos": "", "phonetic": "", "chinese": "数字的，数码的", "source": "教材Excel", "section": "Lesson 1"}, {"id": "Unit 1-36", "unit": "Unit 1", "book": "必修一", "number": 36, "english": "native", "query": "native", "chinese_textbook": "本地人", "page": 108, "pos": "adj. / n.", "phonetic": "", "chinese": "本地出生的，出生地的；天生的，天赋的", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-37", "unit": "Unit 1", "book": "必修一", "number": 37, "english": "range", "query": "range", "chinese_textbook": "一系列;范围", "page": 108, "pos": "n. / v. / adj.", "phonetic": "", "chinese": "（变动或浮动的）范围，界限；视觉（或听觉）范围", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-38", "unit": "Unit 1", "book": "必修一", "number": 38, "english": "various", "query": "various", "chinese_textbook": "各种各样的；多种〈类型)的", "page": 108, "pos": "adj. / pron.", "phonetic": "", "chinese": "各种各样的；迥异的，千差万别的", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-39", "unit": "Unit 1", "book": "必修一", "number": 39, "english": "hardware", "query": "hardware . ( 7281)", "chinese_textbook": "硬件", "page": 108, "pos": "", "phonetic": "", "chinese": "硬件", "source": "教材Excel", "section": "Lesson 1"}, {"id": "Unit 1-40", "unit": "Unit 1", "book": "必修一", "number": 40, "english": "necessity", "query": "necessity", "chinese_textbook": "必需品", "page": 108, "pos": "n.", "phonetic": "", "chinese": "必需品，必需的事物；必要，需要", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-41", "unit": "Unit 1", "book": "必修一", "number": 41, "english": "convenient", "query": "convenient", "chinese_textbook": "方便的，便利的", "page": 108, "pos": "adj.", "phonetic": "", "chinese": "方便的，便利的；附近的，方便到达的", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-42", "unit": "Unit 1", "book": "必修一", "number": 42, "english": "quality", "query": "quality", "chinese_textbook": "质量，品质", "page": 108, "pos": "n. / adj.", "phonetic": "", "chinese": "质量，品质；优质，上乘", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-43", "unit": "Unit 1", "book": "必修一", "number": 43, "english": "from time to time", "query": "from time to time", "chinese_textbook": "有时；偶尔；间或", "page": 108, "pos": "", "phonetic": "", "chinese": "时不时地：偶尔，不经常地，在某个时间点或时间段内发生；有时候：表示某种情况或行为在某些时候发生", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-44", "unit": "Unit 1", "book": "必修一", "number": 44, "english": "living", "query": "living room", "chinese_textbook": "起居室", "page": 108, "pos": "", "phonetic": "", "chinese": "客厅：住宅中用于居住者共同社交活动的房间；客厅", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-45", "unit": "Unit 1", "book": "必修一", "number": 45, "english": "addict", "query": "addict", "chinese_textbook": "对……着迷的人", "page": 108, "pos": "n. / v.", "phonetic": "", "chinese": "（尤指毒品）上瘾者，瘾君子；对……入迷的人", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-46", "unit": "Unit 1", "book": "必修一", "number": 46, "english": "according to", "query": "according to", "chinese_textbook": "按……所说，根据；版)》必人收和选择性必修以外词汇", "page": 108, "pos": "", "phonetic": "", "chinese": "根据：表示根据某人或某事的陈述、说法或信念；按照：表示按照某个标准、规则或方法", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-47", "unit": "Unit 1", "book": "必修一", "number": 47, "english": "in person", "query": "in person", "chinese_textbook": "亲自", "page": 109, "pos": "", "phonetic": "", "chinese": "亲自；本人", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-48", "unit": "Unit 1", "book": "必修一", "number": 48, "english": "media", "query": "media", "chinese_textbook": "新闻媒体，大众传播媒介)", "page": 109, "pos": "n.", "phonetic": "", "chinese": "新闻媒体，传媒（medium的复数形式）；媒体工作者", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-49", "unit": "Unit 1", "book": "必修一", "number": 49, "english": "social media", "query": "social media", "chinese_textbook": "社交媒体", "page": 109, "pos": "", "phonetic": "", "chinese": "社交媒体：通过社交网络和微博等电子通讯方式；社会化媒体", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-50", "unit": "Unit 1", "book": "必修一", "number": 50, "english": "actually", "query": "actually", "chinese_textbook": "实际上上，事实上", "page": 109, "pos": "adv.", "phonetic": "", "chinese": "实际上，事实上；（用于开始新话题）其实", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-51", "unit": "Unit 1", "book": "必修一", "number": 51, "english": "drag", "query": "drag", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 109, "pos": "v. / n.", "phonetic": "", "chinese": "拖，拽；生拉硬拽，强迫", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-52", "unit": "Unit 1", "book": "必修一", "number": 52, "english": "tend to do sth", "query": "tend to do sth", "chinese_textbook": "易于做某事", "page": 109, "pos": "", "phonetic": "", "chinese": "倾向于做某事：表示某人或某事有做某事的倾向或习惯；倾向去做某事", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-53", "unit": "Unit 1", "book": "必修一", "number": 53, "english": "goal", "query": "goal", "chinese_textbook": "目标，目的", "page": 109, "pos": "n. / v.", "phonetic": "", "chinese": "球门；进球得分", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-54", "unit": "Unit 1", "book": "必修一", "number": 54, "english": "aim", "query": "aim", "chinese_textbook": "目的，意图；力求达到", "page": 109, "pos": "n. / v.", "phonetic": "", "chinese": "目标，目的；瞄准，对准", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-55", "unit": "Unit 1", "book": "必修一", "number": 55, "english": "target", "query": "target", "chinese_textbook": "目标", "page": 109, "pos": "n. / v.", "phonetic": "", "chinese": "目标，指标；（攻击的）目标", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-56", "unit": "Unit 1", "book": "必修一", "number": 56, "english": "update", "query": "update", "chinese_textbook": "更新", "page": 109, "pos": "v. / n.", "phonetic": "", "chinese": "为……增加最新信息，更新；使现代化", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-57", "unit": "Unit 1", "book": "必修一", "number": 57, "english": "meanwhile", "query": "meanwhile", "chinese_textbook": "与此同时", "page": 109, "pos": "adv. / n.", "phonetic": "", "chinese": "与此同时；在此期间", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-58", "unit": "Unit 1", "book": "必修一", "number": 58, "english": "distance", "query": "distance", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 109, "pos": "n. / v. / adj.", "phonetic": "", "chinese": "远处；疏远，隔阂", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-59", "unit": "Unit 1", "book": "必修一", "number": 59, "english": "volunteer", "query": "volunteer", "chinese_textbook": "& . 自愿；志愿；志愿者", "page": 109, "pos": "n. / v. / adj.", "phonetic": "", "chinese": "志愿者，义务工作者；自告奋勇者，主动做某事的人", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-60", "unit": "Unit 1", "book": "必修一", "number": 60, "english": "revise", "query": "revise", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 109, "pos": "v. / n.", "phonetic": "", "chinese": "改变，修正；修改，修订（书刊、估算等）", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-61", "unit": "Unit 1", "book": "必修一", "number": 61, "english": "saying", "query": "saying", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 109, "pos": "n. / v.", "phonetic": "", "chinese": "谚语，格言，警句；（尤指宗教或政治领袖的）重要讲话，教诲", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-62", "unit": "Unit 1", "book": "必修一", "number": 62, "english": "ahead", "query": "ahead", "chinese_textbook": "在前面；向前", "page": 109, "pos": "adv. / adj.", "phonetic": "", "chinese": "在前面，朝前面；领先，占优势", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-63", "unit": "Unit 1", "book": "必修一", "number": 63, "english": "get ahead", "query": "get ahead", "chinese_textbook": "取得进步，获得成功", "page": 109, "pos": "", "phonetic": "", "chinese": "取得成功：指在工作、学习或竞争中取得优势或成功；超过", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-64", "unit": "Unit 1", "book": "必修一", "number": 64, "english": "caf", "query": "caf", "chinese_textbook": "咖啡馆，小餐馆", "page": 109, "pos": "n.", "phonetic": "", "chinese": "abbr. 成本加运费价格（cost and freight）；（Caf）（美、土、瑞）察夫", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-65", "unit": "Unit 1", "book": "必修一", "number": 65, "english": "downtown", "query": "downtown", "chinese_textbook": "向/在城镇商业中心区", "page": 109, "pos": "adj. / adv. / n.", "phonetic": "", "chinese": "市中心的，商业区的；向（在）市中心，向（在）城镇商业中心区", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 1-66", "unit": "Unit 1", "book": "必修一", "number": 66, "english": "stress", "query": "stress", "chinese_textbook": "压力；忧虑;紧张", "page": 109, "pos": "n. / v.", "phonetic": "", "chinese": "精神压力，紧张；压力，应力", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-67", "unit": "Unit 1", "book": "必修一", "number": 67, "english": "suffer", "query": "suffer", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 109, "pos": "v.", "phonetic": "", "chinese": "（因疾病、痛苦、悲伤等）受苦，受折磨；经受，遭受（坏事）", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-68", "unit": "Unit 1", "book": "必修一", "number": 68, "english": "reduce", "query": "reduce", "chinese_textbook": "减少；降低；缩小", "page": 109, "pos": "v.", "phonetic": "", "chinese": "减少，降低；（烹调中）使变浓稠，收汁", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-69", "unit": "Unit 1", "book": "必修一", "number": 69, "english": "expert", "query": "expert", "chinese_textbook": "专家，行家", "page": 109, "pos": "n. / adj. / v.", "phonetic": "", "chinese": "专家，能手，权威；专业的，熟练的", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-70", "unit": "Unit 1", "book": "必修一", "number": 70, "english": "frank", "query": "frank", "chinese_textbook": "坦率的，坦诚的", "page": 109, "pos": "adj. / v. / n.", "phonetic": "", "chinese": "坦率的，直言不讳的；明白无误的，症状明显的", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-71", "unit": "Unit 1", "book": "必修一", "number": 71, "english": "to be frank", "query": "to be frank", "chinese_textbook": "坦白说，坦率地说", "page": 109, "pos": "", "phonetic": "", "chinese": "说实话；老实说", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-72", "unit": "Unit 1", "book": "必修一", "number": 72, "english": "editor", "query": "editor", "chinese_textbook": "编辑，主编", "page": 109, "pos": "n.", "phonetic": "", "chinese": "编辑；记者", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-73", "unit": "Unit 1", "book": "必修一", "number": 73, "english": "remove", "query": "remove", "chinese_textbook": "移走；去掉", "page": 109, "pos": "vt. / n.", "phonetic": "", "chinese": "移开，拿开；除去，废除", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-74", "unit": "Unit 1", "book": "必修一", "number": 74, "english": "entirely", "query": "entirely", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 109, "pos": "adv.", "phonetic": "", "chinese": "完全地，完整地；仅仅，只", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-75", "unit": "Unit 1", "book": "必修一", "number": 75, "english": "position", "query": "position", "chinese_textbook": "职位；位置", "page": 109, "pos": "n. / v.", "phonetic": "", "chinese": "位置，方位；姿势，安置方式", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-76", "unit": "Unit 1", "book": "必修一", "number": 76, "english": "military", "query": "military", "chinese_textbook": "军队，武装力量", "page": 109, "pos": "adj. / n.", "phonetic": "", "chinese": "军事的，军队的；陆军的", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-77", "unit": "Unit 1", "book": "必修一", "number": 77, "english": "due to", "query": "due to", "chinese_textbook": "因为", "page": 109, "pos": "", "phonetic": "", "chinese": "由于，因为：表示某事发生的原因或原因结果关系；由于", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-78", "unit": "Unit 1", "book": "必修一", "number": 78, "english": "absolutely", "query": "absolutely", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 109, "pos": "adv.", "phonetic": "", "chinese": "绝对地，完全地；确实地，极其", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-79", "unit": "Unit 1", "book": "必修一", "number": 79, "english": "stressed", "query": "stressed", "chinese_textbook": "焦虑的，紧张的", "page": 109, "pos": "adj. / v.", "phonetic": "", "chinese": "焦虑的，紧张的；（物体）受重压的，受应力的", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-80", "unit": "Unit 1", "book": "必修一", "number": 80, "english": "extent", "query": "extent", "chinese_textbook": "程度", "page": 109, "pos": "n.", "phonetic": "", "chinese": "程度；范围，长度", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-81", "unit": "Unit 1", "book": "必修一", "number": 81, "english": "thus", "query": "thus", "chinese_textbook": "因此，因而，从而", "page": 109, "pos": "adv.", "phonetic": "", "chinese": "因此；这样，以此种方式", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-82", "unit": "Unit 1", "book": "必修一", "number": 82, "english": "tension", "query": "tension . Bik", "chinese_textbook": "焦虑", "page": 109, "pos": "", "phonetic": "", "chinese": "焦虑", "source": "教材Excel", "section": "Lesson 2"}, {"id": "Unit 1-83", "unit": "Unit 1", "book": "必修一", "number": 83, "english": "organise", "query": "organise", "chinese_textbook": "让组织，筹划", "page": 109, "pos": "vi. / vt.", "phonetic": "", "chinese": "组织起来；组织工会", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-84", "unit": "Unit 1", "book": "必修一", "number": 84, "english": "in other words", "query": "in other words", "chinese_textbook": "换名话说", "page": 109, "pos": "", "phonetic": "", "chinese": "换句话说：用于引出一个陈述；换句话说", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-85", "unit": "Unit 1", "book": "必修一", "number": 85, "english": "function", "query": "function", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 109, "pos": "n. / v.", "phonetic": "", "chinese": "功能，职责；宴会，典礼", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-86", "unit": "Unit 1", "book": "必修一", "number": 86, "english": "seek", "query": "seek", "chinese_textbook": "寻求；请求", "page": 109, "pos": "v.", "phonetic": "", "chinese": "寻找；寻求，谋求", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-87", "unit": "Unit 1", "book": "必修一", "number": 87, "english": "professional", "query": "professional", "chinese_textbook": "专业的，职业的", "page": 109, "pos": "adj. / n.", "phonetic": "", "chinese": "职业的，专业的；非常内行的，极为称职的", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-88", "unit": "Unit 1", "book": "必修一", "number": 88, "english": "feature", "query": "feature", "chinese_textbook": ":为特色，是……的特征", "page": 109, "pos": "n. / v.", "phonetic": "", "chinese": "特点，特征；五官，面貌（特征）", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-89", "unit": "Unit 1", "book": "必修一", "number": 89, "english": "typical", "query": "typical", "chinese_textbook": "平常的，一贯的；典型的", "page": 109, "pos": "adj.", "phonetic": "", "chinese": "典型的，有代表性的；一贯的，平常的", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 1-90", "unit": "Unit 1", "book": "必修一", "number": 90, "english": "province", "query": "province", "chinese_textbook": "省", "page": 109, "pos": "n.", "phonetic": "", "chinese": "（知识、兴趣、责任的）范围，领域；省", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-91", "unit": "Unit 1", "book": "必修一", "number": 91, "english": "graduate", "query": "graduate", "chinese_textbook": "毕业", "page": 109, "pos": "n. / v. / adj.", "phonetic": "", "chinese": "大学毕业生，学士学位获得者；毕业生", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-92", "unit": "Unit 1", "book": "必修一", "number": 92, "english": "graduate from", "query": "graduate from", "chinese_textbook": "从……毕业", "page": 109, "pos": "", "phonetic": "", "chinese": "毕业于：成功完成学业并获得学位或证书；毕业于", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-93", "unit": "Unit 1", "book": "必修一", "number": 93, "english": "certificate", "query": "certificate", "chinese_textbook": "合格证书", "page": 109, "pos": "n. / v.", "phonetic": "", "chinese": "证明，证书；文凭，成绩合格证书", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-94", "unit": "Unit 1", "book": "必修一", "number": 94, "english": "inspire", "query": "inspire ve", "chinese_textbook": "鼓励，激励", "page": 109, "pos": "", "phonetic": "", "chinese": "鼓励，激励", "source": "教材Excel", "section": "Lesson 3"}, {"id": "Unit 1-95", "unit": "Unit 1", "book": "必修一", "number": 95, "english": "apply ae", "query": "apply ae play", "chinese_textbook": "申请；请求", "page": 109, "pos": "", "phonetic": "", "chinese": "申请；请求", "source": "教材Excel", "section": "Lesson 3"}, {"id": "Unit 1-96", "unit": "Unit 1", "book": "必修一", "number": 96, "english": "abply for", "query": "abply for", "chinese_textbook": "申请", "page": 109, "pos": "", "phonetic": "", "chinese": "申请", "source": "教材Excel", "section": "Lesson 3"}, {"id": "Unit 1-97", "unit": "Unit 1", "book": "必修一", "number": 97, "english": "eager", "query": "eager", "chinese_textbook": "热切的", "page": 109, "pos": "adj.", "phonetic": "", "chinese": "热切的，渴望的，渴求的；（Eager）（英）伊格", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-98", "unit": "Unit 1", "book": "必修一", "number": 98, "english": "sort", "query": "sort", "chinese_textbook": "种》类；类型", "page": 109, "pos": "n. / v.", "phonetic": "", "chinese": "种类，品种；某一种（或某一类）人", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-99", "unit": "Unit 1", "book": "必修一", "number": 99, "english": "independently", "query": "independently", "chinese_textbook": "独立地，自立地", "page": 109, "pos": "adv.", "phonetic": "", "chinese": "独立地；自立地", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-100", "unit": "Unit 1", "book": "必修一", "number": 100, "english": "power", "query": "power . HAH", "chinese_textbook": "力量", "page": 109, "pos": "", "phonetic": "", "chinese": "力量", "source": "教材Excel", "section": "Lesson 3"}, {"id": "Unit 1-101", "unit": "Unit 1", "book": "必修一", "number": 101, "english": "supply sa plary", "query": "supply sa plary", "chinese_textbook": "供应，供给(5", "page": 109, "pos": "", "phonetic": "", "chinese": "供应，供给(5", "source": "教材Excel", "section": "Lesson 3"}, {"id": "Unit 1-102", "unit": "Unit 1", "book": "必修一", "number": 102, "english": "unstable", "query": "unstable", "chinese_textbook": "不稳定的", "page": 109, "pos": "adj.", "phonetic": "", "chinese": "不稳定的；动荡的", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-103", "unit": "Unit 1", "book": "必修一", "number": 103, "english": "dusty", "query": "dusty", "chinese_textbook": "布满灰侍的", "page": 109, "pos": "adj.", "phonetic": "", "chinese": "布满灰尘的；土灰色的", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-104", "unit": "Unit 1", "book": "必修一", "number": 104, "english": "muddy", "query": "muddy", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 109, "pos": "adj. / v.", "phonetic": "", "chinese": "泥泞的，多泥的；含泥的，浑浊的", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-105", "unit": "Unit 1", "book": "必修一", "number": 105, "english": "tough", "query": "tough taff", "chinese_textbook": "困难的，难办的", "page": 109, "pos": "", "phonetic": "", "chinese": "困难的，难办的", "source": "教材Excel", "section": "Lesson 3"}, {"id": "Unit 1-106", "unit": "Unit 1", "book": "必修一", "number": 106, "english": "flash am", "query": "flash am", "chinese_textbook": "闪现，闪过；于 照相机闪光灯", "page": 109, "pos": "", "phonetic": "", "chinese": "使用快车", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-107", "unit": "Unit 1", "book": "必修一", "number": 107, "english": "give up", "query": "give up", "chinese_textbook": "放弃", "page": 109, "pos": "", "phonetic": "", "chinese": "放弃：指放弃对某物的控制或拥有，尤其是被迫放弃工作；放弃", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-108", "unit": "Unit 1", "book": "必修一", "number": 108, "english": "deal with", "query": "deal with", "chinese_textbook": "对付，应付，处理", "page": 109, "pos": "", "phonetic": "", "chinese": "处理；应对：对引起问题或困境的人或事物采取行动", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-109", "unit": "Unit 1", "book": "必修一", "number": 109, "english": "responsible", "query": "responsible", "chinese_textbook": "负责的;有责任心的", "page": 109, "pos": "adj.", "phonetic": "", "chinese": "（对某人、某事）负责的；（对事故、错误、罪行等）负有责任的，应承担责任的", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-110", "unit": "Unit 1", "book": "必修一", "number": 110, "english": "be responsible for", "query": "be responsible for", "chinese_textbook": "对……负责", "page": 109, "pos": "", "phonetic": "", "chinese": "对……负责；负责", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-111", "unit": "Unit 1", "book": "必修一", "number": 111, "english": "attractive", "query": "attractive", "chinese_textbook": "有吸引力的；好看的，美观的", "page": 109, "pos": "adj.", "phonetic": "", "chinese": "吸引人的，有吸引力的；（人）迷人的，有魅力的", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-112", "unit": "Unit 1", "book": "必修一", "number": 112, "english": "as Well as", "query": "as Well as '", "chinese_textbook": "以及.……", "page": 109, "pos": "", "phonetic": "", "chinese": "也；除", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-113", "unit": "Unit 1", "book": "必修一", "number": 113, "english": "laughter", "query": "laughter", "chinese_textbook": "笑；笑声", "page": 109, "pos": "n.", "phonetic": "", "chinese": "笑，笑声；笑", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-114", "unit": "Unit 1", "book": "必修一", "number": 114, "english": "confident", "query": "confident", "chinese_textbook": "自信的", "page": 109, "pos": "adj. / n.", "phonetic": "", "chinese": "（性格，态度）自信的，充满信心的；坚信的，肯定的", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-115", "unit": "Unit 1", "book": "必修一", "number": 115, "english": "besides", "query": "besides", "chinese_textbook": "除……之外", "page": 109, "pos": "prep. / adv.", "phonetic": "", "chinese": "除……之外（还）；而且，再说", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 1-116", "unit": "Unit 1", "book": "必修一", "number": 116, "english": "contact", "query": "contact", "chinese_textbook": "联系，联络；〈写信，打电话)联系)", "page": 110, "pos": "n. / v. / adj.", "phonetic": "", "chinese": "联系，联络；接触，触摸", "source": "有道/DictionaryAPI", "section": "Writing & Viewing"}, {"id": "Unit 1-117", "unit": "Unit 1", "book": "必修一", "number": 117, "english": "charity", "query": "charity", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 110, "pos": "n.", "phonetic": "", "chinese": "慈善组织，慈善机构；慈善事业", "source": "有道/DictionaryAPI", "section": "Writing & Viewing"}, {"id": "Unit 1-118", "unit": "Unit 1", "book": "必修一", "number": 118, "english": "organisation", "query": "organisation", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 110, "pos": "n.", "phonetic": "", "chinese": "组织；团体（等于 organization）", "source": "有道/DictionaryAPI", "section": "Writing & Viewing"}, {"id": "Unit 1-119", "unit": "Unit 1", "book": "必修一", "number": 119, "english": "contribution", "query": "contribution", "chinese_textbook": "贡献", "page": 110, "pos": "n.", "phonetic": "", "chinese": "贡献，促成作用；捐款，捐助", "source": "有道/DictionaryAPI", "section": "Writing & Viewing"}, {"id": "Unit 1-120", "unit": "Unit 1", "book": "必修一", "number": 120, "english": "intend", "query": "intend vz", "chinese_textbook": "计划，打算，想要", "page": 110, "pos": "", "phonetic": "", "chinese": "计划，打算，想要", "source": "教材Excel", "section": "Writing & Viewing"}, {"id": "Unit 1-121", "unit": "Unit 1", "book": "必修一", "number": 121, "english": "junior", "query": "junior", "chinese_textbook": "低年级的", "page": 110, "pos": "adj. / n.", "phonetic": "", "chinese": "年龄较小的；地位（或级别）低的，资历较浅的", "source": "有道/DictionaryAPI", "section": "Writing & Viewing"}, {"id": "Unit 1-122", "unit": "Unit 1", "book": "必修一", "number": 122, "english": "formal", "query": "formal", "chinese_textbook": "正式的，官方的", "page": 110, "pos": "adj. / n.", "phonetic": "", "chinese": "庄重的，合乎礼仪的；（语言）正式的，规范的", "source": "有道/DictionaryAPI", "section": "Writing & Viewing"}, {"id": "Unit 1-123", "unit": "Unit 1", "book": "必修一", "number": 123, "english": "informal", "query": "informal", "chinese_textbook": "非正式的", "page": 110, "pos": "adj.", "phonetic": "", "chinese": "轻松友好的，不拘礼节的；（文字或言谈）非正式的，口语体的", "source": "有道/DictionaryAPI", "section": "Writing & Viewing"}, {"id": "Unit 2-124", "unit": "Unit 2", "book": "必修一", "number": 124, "english": "adapt", "query": "adapt . (48)", "chinese_textbook": "适应", "page": 110, "pos": "", "phonetic": "", "chinese": "适应", "source": "教材Excel", "section": "Topic Talk"}, {"id": "Unit 2-125", "unit": "Unit 2", "book": "必修一", "number": 125, "english": "adapt to sth", "query": "adapt to sth", "chinese_textbook": "适应某事", "page": 110, "pos": "", "phonetic": "", "chinese": "适应；适应某事", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-126", "unit": "Unit 2", "book": "必修一", "number": 126, "english": "gym", "query": "gym", "chinese_textbook": "体育馆，健身房", "page": 110, "pos": "n.", "phonetic": "", "chinese": "体育馆，健身房；（尤指学校的）体育活动", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-127", "unit": "Unit 2", "book": "必修一", "number": 127, "english": "athlete", "query": "athlete", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 110, "pos": "n.", "phonetic": "", "chinese": "运动员，体育健将；擅长运动的人", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-128", "unit": "Unit 2", "book": "必修一", "number": 128, "english": "frequency", "query": "frequency", "chinese_textbook": "发生的频率，发生率", "page": 110, "pos": "n.", "phonetic": "", "chinese": "出现次数；频繁", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-129", "unit": "Unit 2", "book": "必修一", "number": 129, "english": "prefer", "query": "prefer", "chinese_textbook": "更喜欢", "page": 110, "pos": "v.", "phonetic": "", "chinese": "更喜爱，宁可；举报，提出（控告）", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-130", "unit": "Unit 2", "book": "必修一", "number": 130, "english": "rather than", "query": "rather than", "chinese_textbook": "而不是", "page": 110, "pos": "", "phonetic": "", "chinese": "而不是：用于表示选择或对比；不是……而是：用于表示更正或纠正之前的错误陈述", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-131", "unit": "Unit 2", "book": "必修一", "number": 131, "english": "badminton", "query": "badminton", "chinese_textbook": "羽毛球", "page": 110, "pos": "n.", "phonetic": "", "chinese": "羽毛球；羽毛球运动", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-132", "unit": "Unit 2", "book": "必修一", "number": 132, "english": "golf", "query": "golf golf", "chinese_textbook": "高尔夫", "page": 110, "pos": "", "phonetic": "", "chinese": "移动的高尔夫球", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-133", "unit": "Unit 2", "book": "必修一", "number": 133, "english": "gymnastics", "query": "gymnastics", "chinese_textbook": "体操", "page": 110, "pos": "n.", "phonetic": "", "chinese": "体操，体操训练；技巧，技能训练", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-134", "unit": "Unit 2", "book": "必修一", "number": 134, "english": "jog", "query": "jog", "chinese_textbook": "慢跑", "page": 110, "pos": "v. / n.", "phonetic": "", "chinese": "慢跑；轻推，轻撞", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-135", "unit": "Unit 2", "book": "必修一", "number": 135, "english": "cycle", "query": "cycle", "chinese_textbook": "骑自行车", "page": 110, "pos": "n. / v.", "phonetic": "", "chinese": "自行车，摩托车；循环，周期", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-136", "unit": "Unit 2", "book": "必修一", "number": 136, "english": "bowling", "query": "bowling", "chinese_textbook": "保龄球", "page": 110, "pos": "n. / v.", "phonetic": "", "chinese": "保龄球运动；（板球）投球", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-137", "unit": "Unit 2", "book": "必修一", "number": 137, "english": "skateboard", "query": "skateboard", "chinese_textbook": "滑板;", "page": 110, "pos": "n. / v.", "phonetic": "", "chinese": "滑板；（在滑板上）滑行", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-138", "unit": "Unit 2", "book": "必修一", "number": 138, "english": "track", "query": "track", "chinese_textbook": "跑道", "page": 110, "pos": "n. / v.", "phonetic": "", "chinese": "小道，小径；踪迹，足迹，车辙", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-139", "unit": "Unit 2", "book": "必修一", "number": 139, "english": "in", "query": "in good", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 110, "pos": "", "phonetic": "", "chinese": "大公司小老板", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-140", "unit": "Unit 2", "book": "必修一", "number": 140, "english": "balanced balenst", "query": "balanced balenst", "chinese_textbook": "均衡的", "page": 110, "pos": "", "phonetic": "", "chinese": "均衡的", "source": "教材Excel", "section": "Topic Talk"}, {"id": "Unit 2-141", "unit": "Unit 2", "book": "必修一", "number": 141, "english": "diet", "query": "diet", "chinese_textbook": "日常饮食", "page": 110, "pos": "n. / v. / adj.", "phonetic": "", "chinese": "规定饮食；大量单调的活动", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-142", "unit": "Unit 2", "book": "必修一", "number": 142, "english": "stair", "query": "stair", "chinese_textbook": "楼梯；梯级", "page": 110, "pos": "n.", "phonetic": "", "chinese": "楼梯，阶梯（stairs）；梯级", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-143", "unit": "Unit 2", "book": "必修一", "number": 143, "english": "regularly", "query": "regularly", "chinese_textbook": "经常；定期地", "page": 110, "pos": "adv.", "phonetic": "", "chinese": "定期地，有规律地；频繁地，经常地", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-144", "unit": "Unit 2", "book": "必修一", "number": 144, "english": "net", "query": "net", "chinese_textbook": "网球等的)球网；网", "page": 110, "pos": "n. / adj. / v. / adv.", "phonetic": "", "chinese": "网，网状物；因特网", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-145", "unit": "Unit 2", "book": "必修一", "number": 145, "english": "court", "query": "court", "chinese_textbook": "网球等的)球场", "page": 110, "pos": "n. / v.", "phonetic": "", "chinese": "法院，法庭；球场", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-146", "unit": "Unit 2", "book": "必修一", "number": 146, "english": "moment msumsnt", "query": "moment msumsnt", "chinese_textbook": "革一时刻", "page": 110, "pos": "", "phonetic": "", "chinese": "革一时刻", "source": "教材Excel", "section": "Topic Talk"}, {"id": "Unit 2-147", "unit": "Unit 2", "book": "必修一", "number": 147, "english": "at the moment", "query": "at the moment", "chinese_textbook": "此刻，目前，眼下", "page": 110, "pos": "", "phonetic": "", "chinese": "现在，当前时间；此刻", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-148", "unit": "Unit 2", "book": "必修一", "number": 148, "english": "presentation", "query": "presentation", "chinese_textbook": "报告；陈述，说明", "page": 110, "pos": "n.", "phonetic": "", "chinese": "（颁奖等）仪式，典礼；授予，颁发", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-149", "unit": "Unit 2", "book": "必修一", "number": 149, "english": "slide", "query": "slide", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 110, "pos": "v. / n.", "phonetic": "", "chinese": "（使）滑行，滑动；滑落", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-150", "unit": "Unit 2", "book": "必修一", "number": 150, "english": "forward", "query": "forward", "chinese_textbook": "向前；进展", "page": 110, "pos": "adv. / adj. / n. / v.", "phonetic": "", "chinese": "向前；在船头，朝飞机头部", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-151", "unit": "Unit 2", "book": "必修一", "number": 151, "english": "look forward to (doing) sth", "query": "look forward to (doing) sth", "chinese_textbook": "期待,盼望", "page": 110, "pos": "", "phonetic": "", "chinese": "盼望着做某事；期待做某事", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-152", "unit": "Unit 2", "book": "必修一", "number": 152, "english": "digestion", "query": "digestion", "chinese_textbook": "消化(", "page": 110, "pos": "n.", "phonetic": "", "chinese": "消化；消化能力", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-153", "unit": "Unit 2", "book": "必修一", "number": 153, "english": "recreation", "query": "recreation", "chinese_textbook": "娱乐，消遗", "page": 110, "pos": "n.", "phonetic": "", "chinese": "娱乐（活动），消遣（活动）；重现，重建", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-154", "unit": "Unit 2", "book": "必修一", "number": 154, "english": "entertainment", "query": "entertainment", "chinese_textbook": "娱乐", "page": 110, "pos": "n.", "phonetic": "", "chinese": "娱乐，娱乐表演；招待，款待", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-155", "unit": "Unit 2", "book": "必修一", "number": 155, "english": "rural", "query": "rural", "chinese_textbook": "农村的，乡村的，田园的", "page": 110, "pos": "adj.", "phonetic": "", "chinese": "农村的，乡村的；有乡村特色的，有乡土气息的", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-156", "unit": "Unit 2", "book": "必修一", "number": 156, "english": "within", "query": "within", "chinese_textbook": "在……之内", "page": 110, "pos": "prep. / adv. / n.", "phonetic": "", "chinese": "在（某段时间）之内；在……限度内", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 2-157", "unit": "Unit 2", "book": "必修一", "number": 157, "english": "underdog", "query": "underdog", "chinese_textbook": "元 处于劣势的人()；77", "page": 110, "pos": "n.", "phonetic": "", "chinese": "比赛中不被看好者；失败者", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-158", "unit": "Unit 2", "book": "必修一", "number": 158, "english": "defeat", "query": "defeat dr", "chinese_textbook": "全；(在比赛、战争中)战胜,打败 0)", "page": 110, "pos": "", "phonetic": "", "chinese": "全；(在比赛、战争中)战胜,打败 0)", "source": "教材Excel", "section": "Lesson 1"}, {"id": "Unit 2-159", "unit": "Unit 2", "book": "必修一", "number": 159, "english": "company", "query": "company", "chinese_textbook": "公司；一群人", "page": 110, "pos": "n. / v.", "phonetic": "", "chinese": "公司；陪伴，同伴", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-160", "unit": "Unit 2", "book": "必修一", "number": 160, "english": "guy", "query": "guy . (", "chinese_textbook": "非正式)男人，家伙", "page": 110, "pos": "", "phonetic": "", "chinese": "居家男人；恶搞之家", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-161", "unit": "Unit 2", "book": "必修一", "number": 161, "english": "champion", "query": "champion", "chinese_textbook": "冠军，第一名 G0)", "page": 110, "pos": "n. / v. / adj.", "phonetic": "", "chinese": "冠军，第一名；拥护者，斗士", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-162", "unit": "Unit 2", "book": "必修一", "number": 162, "english": "shot", "query": "shot", "chinese_textbook": "投球，击球", "page": 110, "pos": "n. / adj. / v.", "phonetic": "", "chinese": "射击，开枪（或炮），枪声；射手，枪手", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-163", "unit": "Unit 2", "book": "必修一", "number": 163, "english": "inspiration", "query": "inspiration", "chinese_textbook": "激励，鼓舞;；给人以灵感的人/物;，灵感", "page": 110, "pos": "n.", "phonetic": "", "chinese": "灵感；启发灵感的人（或事物）", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-164", "unit": "Unit 2", "book": "必修一", "number": 164, "english": "try out for sth", "query": "try out for sth", "chinese_textbook": "参加……选拔 G0)", "page": 110, "pos": "", "phonetic": "", "chinese": "选拔；这想法似乎很好", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-165", "unit": "Unit 2", "book": "必修一", "number": 165, "english": "bench", "query": "bench", "chinese_textbook": "蔡补队员席", "page": 110, "pos": "n. / v.", "phonetic": "", "chinese": "长凳，长椅；长方形工作台", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-166", "unit": "Unit 2", "book": "必修一", "number": 166, "english": "replacement Arrplersmant", "query": "replacement Arrplersmant", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 110, "pos": "", "phonetic": "", "chinese": "（暂无释义）", "source": "教材Excel", "section": "Lesson 1"}, {"id": "Unit 2-167", "unit": "Unit 2", "book": "必修一", "number": 167, "english": "desire", "query": "desire", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 110, "pos": "n. / v.", "phonetic": "", "chinese": "愿望，欲望，渴望；情欲，性欲", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-168", "unit": "Unit 2", "book": "必修一", "number": 168, "english": "crash", "query": "crash", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 110, "pos": "v. / n. / adj. / adv.", "phonetic": "", "chinese": "撞车，坠毁；猛撞，发出巨响", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-169", "unit": "Unit 2", "book": "必修一", "number": 169, "english": "crash", "query": "crash into", "chinese_textbook": "猛撞，猛击 G1)", "page": 110, "pos": "v.", "phonetic": "", "chinese": "闯入；撞到……上", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-170", "unit": "Unit 2", "book": "必修一", "number": 170, "english": "gather", "query": "gather", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 110, "pos": "vt. / vi.", "phonetic": "", "chinese": "&vi. 聚集，召集；收集，采集", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-171", "unit": "Unit 2", "book": "必修一", "number": 171, "english": "gather around", "query": "gather around", "chinese_textbook": "聚集", "page": 110, "pos": "", "phonetic": "", "chinese": "聚集在一起：指人们围绕某个中心点或目标而聚集在一起；围着", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-172", "unit": "Unit 2", "book": "必修一", "number": 172, "english": "not", "query": "not . anymore", "chinese_textbook": "不再……", "page": 110, "pos": "", "phonetic": "", "chinese": "不再；再也不", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-173", "unit": "Unit 2", "book": "必修一", "number": 173, "english": "pack", "query": "pack", "chinese_textbook": "& . 把……包起来", "page": 111, "pos": "v. / n.", "phonetic": "", "chinese": "（把……）打包，收拾（行李）；包装，装箱", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-174", "unit": "Unit 2", "book": "必修一", "number": 174, "english": "sharply", "query": "sharply", "chinese_textbook": "严厉地，豪不客气地", "page": 111, "pos": "adv.", "phonetic": "", "chinese": "严厉地，尖锐地；急剧地，突然大幅度地", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-175", "unit": "Unit 2", "book": "必修一", "number": 175, "english": "let", "query": "let", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "v. / n.", "phonetic": "", "chinese": "允许，准许，同意；使通过", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-176", "unit": "Unit 2", "book": "必修一", "number": 176, "english": "RA Bi", "query": "RA Bi (", "chinese_textbook": "别人的信任或期望)", "page": 111, "pos": "", "phonetic": "", "chinese": "拉比安洛丝", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-177", "unit": "Unit 2", "book": "必修一", "number": 177, "english": "onto", "query": "onto", "chinese_textbook": "到……上，向……上 G1)", "page": 111, "pos": "prep. / adj.", "phonetic": "", "chinese": "到……之上，向……之上，到，朝；（建筑物、房间、门或窗）面朝，通向", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-178", "unit": "Unit 2", "book": "必修一", "number": 178, "english": "extra", "query": "extra", "chinese_textbook": "额外的，另外的", "page": 111, "pos": "adj. / n. / adv.", "phonetic": "", "chinese": "额外的；另外收费的", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-179", "unit": "Unit 2", "book": "必修一", "number": 179, "english": "pay off", "query": "pay off RUG", "chinese_textbook": "奏效", "page": 111, "pos": "", "phonetic": "", "chinese": "奏效", "source": "教材Excel", "section": "Lesson 1"}, {"id": "Unit 2-180", "unit": "Unit 2", "book": "必修一", "number": 180, "english": "keep up with", "query": "keep up with", "chinese_textbook": "跟上，保持同步", "page": 111, "pos": "", "phonetic": "", "chinese": "跟上：与他人保持相同的进度或水平；跟进：持续了解最新信息", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-181", "unit": "Unit 2", "book": "必修一", "number": 181, "english": "energy", "query": "energy", "chinese_textbook": "力量，活力 G1)", "page": 111, "pos": "n.", "phonetic": "", "chinese": "能力，力气；精力，活力", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-182", "unit": "Unit 2", "book": "必修一", "number": 182, "english": "crowd", "query": "crowd", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "n. / v.", "phonetic": "", "chinese": "人群；一伙人", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-183", "unit": "Unit 2", "book": "必修一", "number": 183, "english": "clap", "query": "clap", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "v. / n.", "phonetic": "", "chinese": "拍手，鼓掌；快速（或用力）放置", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-184", "unit": "Unit 2", "book": "必修一", "number": 184, "english": "earn", "query": "earn", "chinese_textbook": "赢得；博得", "page": 111, "pos": "v.", "phonetic": "", "chinese": "赚得，挣钱；盈（利），生（利）", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-185", "unit": "Unit 2", "book": "必修一", "number": 185, "english": "boxing", "query": "boxing", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "n. / v.", "phonetic": "", "chinese": "拳击（运动）；将……装入盒中（box 的现在分词形式）", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-186", "unit": "Unit 2", "book": "必修一", "number": 186, "english": "bounce", "query": "bounce", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "v. / n.", "phonetic": "", "chinese": "弹起，反弹；跳动，蹦", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-187", "unit": "Unit 2", "book": "必修一", "number": 187, "english": "belt", "query": "belt", "chinese_textbook": "腰带，皮带", "page": 111, "pos": "n. / v.", "phonetic": "", "chinese": "腰带，皮带；传送带", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-188", "unit": "Unit 2", "book": "必修一", "number": 188, "english": "announcement", "query": "announcement", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "n.", "phonetic": "", "chinese": "公告；（报纸上的）布告", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-189", "unit": "Unit 2", "book": "必修一", "number": 189, "english": "defence", "query": "defence", "chinese_textbook": "防守队员，后卫", "page": 111, "pos": "n. / v.", "phonetic": "", "chinese": "防御，防御物；国防", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-190", "unit": "Unit 2", "book": "必修一", "number": 190, "english": "audience", "query": "audience", "chinese_textbook": "观众", "page": 111, "pos": "n.", "phonetic": "", "chinese": "观众，听众；读者", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-191", "unit": "Unit 2", "book": "必修一", "number": 191, "english": "remind", "query": "remind", "chinese_textbook": "使()7s", "page": 111, "pos": "v.", "phonetic": "", "chinese": "提醒，使想起；（因相像）使联想起（remind sb. of）", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-192", "unit": "Unit 2", "book": "必修一", "number": 192, "english": "bite", "query": "bite", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "v. / n.", "phonetic": "", "chinese": "咬，咬伤；叮，蜇", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 2-193", "unit": "Unit 2", "book": "必修一", "number": 193, "english": "prohibit", "query": "prohibit", "chinese_textbook": "禁止", "page": 111, "pos": "v.", "phonetic": "", "chinese": "禁止；阻止，使不可能", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-194", "unit": "Unit 2", "book": "必修一", "number": 194, "english": "case", "query": "case", "chinese_textbook": "状况，场合；事例，实例", "page": 111, "pos": "n. / v.", "phonetic": "", "chinese": "具体情况，实例；病例，病案", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-195", "unit": "Unit 2", "book": "必修一", "number": 195, "english": "in", "query": "in case", "chinese_textbook": "以防万一", "page": 111, "pos": "", "phonetic": "", "chinese": "以防万一：作为预防措施，以防某种事件发生；如果：表示假设情况下的条件", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-196", "unit": "Unit 2", "book": "必修一", "number": 196, "english": "sign up", "query": "sign up", "chinese_textbook": "报名", "page": 111, "pos": "", "phonetic": "", "chinese": "报名：指为了获得、做或加入某事而签署合同或表格；注册", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-197", "unit": "Unit 2", "book": "必修一", "number": 197, "english": "annual", "query": "annual", "chinese_textbook": "一年一度的，每年的", "page": 111, "pos": "adj. / n.", "phonetic": "", "chinese": "一年一度的；年度的", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-198", "unit": "Unit 2", "book": "必修一", "number": 198, "english": "application", "query": "application", "chinese_textbook": "申请书", "page": 111, "pos": "n.", "phonetic": "", "chinese": "正式申请，书面申请；申请书，申请表", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-199", "unit": "Unit 2", "book": "必修一", "number": 199, "english": "warm-up", "query": "warm-up", "chinese_textbook": "热身运动，和准备活动", "page": 111, "pos": "n.", "phonetic": "", "chinese": "热身赛；预热", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-200", "unit": "Unit 2", "book": "必修一", "number": 200, "english": "quit", "query": "quit", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "v. / adj. / n.", "phonetic": "", "chinese": "停止，戒掉；离开（工作岗位、学校等），离任", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-201", "unit": "Unit 2", "book": "必修一", "number": 201, "english": "halfway ha f wer", "query": "halfway ha f wer ady", "chinese_textbook": "半途地", "page": 111, "pos": "", "phonetic": "", "chinese": "半途地", "source": "教材Excel", "section": "Lesson 2"}, {"id": "Unit 2-202", "unit": "Unit 2", "book": "必修一", "number": 202, "english": "tip", "query": "tip", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "v. / n.", "phonetic": "", "chinese": "（使）倾斜，（使）斜侧；给小费", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-203", "unit": "Unit 2", "book": "必修一", "number": 203, "english": "ought to", "query": "ought to aux", "chinese_textbook": "应该，应当", "page": 111, "pos": "", "phonetic": "", "chinese": "应当", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-204", "unit": "Unit 2", "book": "必修一", "number": 204, "english": "occupy", "query": "occupy 'pkjspay", "chinese_textbook": "占用，占去 〈时间)", "page": 111, "pos": "", "phonetic": "", "chinese": "占用，占去 〈时间)", "source": "教材Excel", "section": "Lesson 2"}, {"id": "Unit 2-205", "unit": "Unit 2", "book": "必修一", "number": 205, "english": "disappointment", "query": "disappointment", "chinese_textbook": "失望；扫兴", "page": 111, "pos": "n.", "phonetic": "", "chinese": "失望，沮丧；令人失望的人，让人扫兴的事", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-206", "unit": "Unit 2", "book": "必修一", "number": 206, "english": "amazingly", "query": "amazingly", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "adv.", "phonetic": "", "chinese": "令人惊讶地；惊奇地", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-207", "unit": "Unit 2", "book": "必修一", "number": 207, "english": "ady", "query": "ady", "chinese_textbook": "惊人地，了不起地", "page": 111, "pos": "n.", "phonetic": "", "chinese": "abbr. 美国乳业有限公司（American Dairy；（英）埃迪", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-208", "unit": "Unit 2", "book": "必修一", "number": 208, "english": "relieve", "query": "relieve", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "v.", "phonetic": "", "chinese": "缓解（疼痛或不快的感觉）；减轻（问题的严重性）", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-209", "unit": "Unit 2", "book": "必修一", "number": 209, "english": "strengthen", "query": "strengthen", "chinese_textbook": "& . 强健", "page": 111, "pos": "v.", "phonetic": "", "chinese": "使（情感、决心等）更强烈，使（关系）更加紧密；巩固（地位），加强（实力）", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-210", "unit": "Unit 2", "book": "必修一", "number": 210, "english": "immune", "query": "immune", "chinese_textbook": "免疫的；有免疫力的", "page": 111, "pos": "adj. / n.", "phonetic": "", "chinese": "免疫的；不受影响的", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-211", "unit": "Unit 2", "book": "必修一", "number": 211, "english": "system", "query": "system", "chinese_textbook": "系统", "page": 111, "pos": "n.", "phonetic": "", "chinese": "（协同工作的）系统；（计算机、警报器等的）系统", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-212", "unit": "Unit 2", "book": "必修一", "number": 212, "english": "immune system", "query": "immune system", "chinese_textbook": "免疫系统", "page": 111, "pos": "n.", "phonetic": "", "chinese": "免疫系统：生物体内的一套防御机制；免疫系统", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-213", "unit": "Unit 2", "book": "必修一", "number": 213, "english": "cheer", "query": "cheer", "chinese_textbook": "(使)高兴起来，(使)振作起来 0)", "page": 111, "pos": "n. / v.", "phonetic": "", "chinese": "欢呼声，喝彩声；加油口号，加油歌", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-214", "unit": "Unit 2", "book": "必修一", "number": 214, "english": "weekly", "query": "weekly", "chinese_textbook": "一周一次的，每周的", "page": 111, "pos": "adj. / n. / adv.", "phonetic": "", "chinese": "每周的，一周一次的；持续一周的，按周计算的", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-215", "unit": "Unit 2", "book": "必修一", "number": 215, "english": "be", "query": "be", "chinese_textbook": "厌烦的，不满的，无法再忍受的", "page": 111, "pos": "aux. / v. / n.", "phonetic": "", "chinese": "被（用于被动语态）；正，正在（用于进行时）", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-216", "unit": "Unit 2", "book": "必修一", "number": 216, "english": "awkward", "query": "awkward", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "adj.", "phonetic": "", "chinese": "令人尴尬的，使人难堪的；难对付的，难处理的", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-217", "unit": "Unit 2", "book": "必修一", "number": 217, "english": "particular", "query": "particular", "chinese_textbook": "元尤其，特别；. 特定的 G7)", "page": 111, "pos": "adj. / n.", "phonetic": "/pəˈtɪkjələ/", "chinese": "特定的，某一的；格外的，特别的", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-218", "unit": "Unit 2", "book": "必修一", "number": 218, "english": "in particular", "query": "in particular", "chinese_textbook": "尤其，特别", "page": 111, "pos": "", "phonetic": "", "chinese": "特别地、个别地或具体地；特别地", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-219", "unit": "Unit 2", "book": "必修一", "number": 219, "english": "benefit", "query": "benefit", "chinese_textbook": "好处，益处 G7)", "page": 111, "pos": "n. / v.", "phonetic": "", "chinese": "好处，益处；救济金，补助金", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-220", "unit": "Unit 2", "book": "必修一", "number": 220, "english": "membership", "query": "membership", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "n.", "phonetic": "", "chinese": "会员身份，会籍；会员数", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-221", "unit": "Unit 2", "book": "必修一", "number": 221, "english": "equipment", "query": "equipment", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "n.", "phonetic": "", "chinese": "设备，用具；（对某人或某物的）装备过程", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-222", "unit": "Unit 2", "book": "必修一", "number": 222, "english": "capable", "query": "capable", "chinese_textbook": "能干的；能力强的", "page": 111, "pos": "adj.", "phonetic": "", "chinese": "有能力的；有本领的，能干的", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-223", "unit": "Unit 2", "book": "必修一", "number": 223, "english": "be capable of", "query": "be capable of", "chinese_textbook": "有能力做 G7)", "page": 111, "pos": "", "phonetic": "", "chinese": "有能力做某事：具备完成某项任务或达到某种状态的能力；能够", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-224", "unit": "Unit 2", "book": "必修一", "number": 224, "english": "prevent", "query": "prevent wi", "chinese_textbook": "预防；阻止，阻挡 37)", "page": 111, "pos": "", "phonetic": "", "chinese": "预防；阻止，阻挡 37)", "source": "教材Excel", "section": "Lesson 2"}, {"id": "Unit 2-225", "unit": "Unit 2", "book": "必修一", "number": 225, "english": "disease", "query": "disease", "chinese_textbook": "疾病 G7)", "page": 111, "pos": "n. / v.", "phonetic": "", "chinese": "疾病，病害；弊病，恶习", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-226", "unit": "Unit 2", "book": "必修一", "number": 226, "english": "upper", "query": "upper", "chinese_textbook": "较上的，上面的", "page": 111, "pos": "adj. / n.", "phonetic": "", "chinese": "上面的，上层的，较高的；顶部的，上部的", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-227", "unit": "Unit 2", "book": "必修一", "number": 227, "english": "flow", "query": "flow", "chinese_textbook": "流，流动；. 流动", "page": 111, "pos": "v. / n.", "phonetic": "", "chinese": "流动，流淌；（人，物）涌向，涌进", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-228", "unit": "Unit 2", "book": "必修一", "number": 228, "english": "oxygen", "query": "oxygen", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "n.", "phonetic": "", "chinese": "氧，氧气；氧", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-229", "unit": "Unit 2", "book": "必修一", "number": 229, "english": "relief", "query": "relief", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "n.", "phonetic": "", "chinese": "（因恐惧、忧虑或痛苦的消除而感到的）宽慰，轻松；（疼痛或不快的）减轻，缓解", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-230", "unit": "Unit 2", "book": "必修一", "number": 230, "english": "ache", "query": "ache", "chinese_textbook": "隐痛 G7)", "page": 111, "pos": "v. / n.", "phonetic": "", "chinese": "（隐隐地、持续地）疼痛；渴望", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-231", "unit": "Unit 2", "book": "必修一", "number": 231, "english": "guideline", "query": "guideline", "chinese_textbook": "对 指导方针，指导原则", "page": 111, "pos": "n.", "phonetic": "", "chinese": "指导方针，准则；参考", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-232", "unit": "Unit 2", "book": "必修一", "number": 232, "english": "click", "query": "click", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "v. / n.", "phonetic": "", "chinese": "（用鼠标）点击；发出咔嗒声", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-233", "unit": "Unit 2", "book": "必修一", "number": 233, "english": "detail", "query": "detail", "chinese_textbook": "细节", "page": 111, "pos": "n. / v.", "phonetic": "", "chinese": "细节，细微之处；详情，资料", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-234", "unit": "Unit 2", "book": "必修一", "number": 234, "english": "principle", "query": "principle", "chinese_textbook": "原则，基本的观念 G8)", "page": 111, "pos": "n.", "phonetic": "", "chinese": "（行为）准则，（道德）原则；道义，正直", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-235", "unit": "Unit 2", "book": "必修一", "number": 235, "english": "amount", "query": "amount", "chinese_textbook": "数量，数额", "page": 111, "pos": "n. / v.", "phonetic": "", "chinese": "数量，量；金额，钱数", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-236", "unit": "Unit 2", "book": "必修一", "number": 236, "english": "shortcut", "query": "shortcut", "chinese_textbook": "捷径，近路 G8)", "page": 111, "pos": "n. / v.", "phonetic": "", "chinese": "近路；捷径，快捷方法", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-237", "unit": "Unit 2", "book": "必修一", "number": 237, "english": "overnight", "query": "overnight", "chinese_textbook": "突然，一下子", "page": 111, "pos": "adv. / adj. / v. / n.", "phonetic": "", "chinese": "在夜间，在晚上；突然，一夜之间", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-238", "unit": "Unit 2", "book": "必修一", "number": 238, "english": "achievable", "query": "achievable", "chinese_textbook": "可完成的；做得成的", "page": 111, "pos": "adj.", "phonetic": "", "chinese": "可完成的；可有成就的", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-239", "unit": "Unit 2", "book": "必修一", "number": 239, "english": "make", "query": "make sure", "chinese_textbook": "确保 G8)", "page": 111, "pos": "", "phonetic": "", "chinese": "确保：确保某事是真实的；让每个人都知道：确保每个人都知道应该在哪里", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-240", "unit": "Unit 2", "book": "必修一", "number": 240, "english": "muscle", "query": "muscle", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 111, "pos": "n. / v.", "phonetic": "", "chinese": "肌肉；体力，力气", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 2-241", "unit": "Unit 2", "book": "必修一", "number": 241, "english": "bone", "query": "bone", "chinese_textbook": "骨头，骨", "page": 112, "pos": "n. / v. / adv.", "phonetic": "", "chinese": "骨，骨头；骨质", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 2-242", "unit": "Unit 2", "book": "必修一", "number": 242, "english": "satisfaction", "query": "satisfaction", "chinese_textbook": "满足满意", "page": 112, "pos": "n.", "phonetic": "", "chinese": "满意，称心；（对需求或欲望的）满足", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 2-243", "unit": "Unit 2", "book": "必修一", "number": 243, "english": "sweat", "query": "sweat", "chinese_textbook": "汗水", "page": 112, "pos": "v. / n.", "phonetic": "", "chinese": "流汗，出汗，冒汗；通过出汗排除", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 2-244", "unit": "Unit 2", "book": "必修一", "number": 244, "english": "overdo", "query": "overdo", "chinese_textbook": "把……做得过火", "page": 112, "pos": "vt. / vi.", "phonetic": "", "chinese": "把……做得过分；使过于疲劳", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 2-245", "unit": "Unit 2", "book": "必修一", "number": 245, "english": "sight", "query": "sight", "chinese_textbook": "视野", "page": 112, "pos": "n. / v. / adj.", "phonetic": "", "chinese": "视力，视觉；看见，见到", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 2-246", "unit": "Unit 2", "book": "必修一", "number": 246, "english": "cyclist", "query": "cyclist", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 112, "pos": "n.", "phonetic": "", "chinese": "骑自行车的人；骑自行车者", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 2-247", "unit": "Unit 2", "book": "必修一", "number": 247, "english": "a", "query": "a", "chinese_textbook": "骑自行车者，自行车运动员", "page": 112, "pos": "art.", "phonetic": "", "chinese": "一；任一", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 2-248", "unit": "Unit 2", "book": "必修一", "number": 248, "english": "overtake", "query": "overtake", "chinese_textbook": "超过", "page": 112, "pos": "v.", "phonetic": "", "chinese": "追上， 赶上并超过（汽车或人）；（发展或增长）超越，超过", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 2-249", "unit": "Unit 2", "book": "必修一", "number": 249, "english": "amazed", "query": "amazed", "chinese_textbook": "大为惊奇的，惊讶的", "page": 112, "pos": "adj. / v.", "phonetic": "", "chinese": "惊奇的，惊讶的；使惊奇，使惊愕（amaze 的过去式和过去分词形式）", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 3-250", "unit": "Unit 3", "book": "必修一", "number": 250, "english": "occasion", "query": "occasion", "chinese_textbook": "重要的社交活动", "page": 112, "pos": "n. / v.", "phonetic": "", "chinese": "（某事发生的）时刻，时候；时机，适当的机会", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-251", "unit": "Unit 3", "book": "必修一", "number": 251, "english": "dragon", "query": "dragon", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 112, "pos": "n.", "phonetic": "", "chinese": "（传说中的）西方的龙；恶龙", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-252", "unit": "Unit 3", "book": "必修一", "number": 252, "english": "graduation", "query": "graduation", "chinese_textbook": "毕业", "page": 112, "pos": "n.", "phonetic": "", "chinese": "毕业；毕业典礼", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-253", "unit": "Unit 3", "book": "必修一", "number": 253, "english": "tunar", "query": "tunar", "chinese_textbook": "阴历的;月球的", "page": 112, "pos": "", "phonetic": "", "chinese": "阴历的；月球的", "source": "教材Excel", "section": "Topic Talk"}, {"id": "Unit 3-254", "unit": "Unit 3", "book": "必修一", "number": 254, "english": "lunar month", "query": "lunar month", "chinese_textbook": "阴历月，农历月", "page": 112, "pos": "", "phonetic": "", "chinese": "阴历月：从一个新月到下一个新月；太阴月", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-255", "unit": "Unit 3", "book": "必修一", "number": 255, "english": "barbecue", "query": "barbecue", "chinese_textbook": "烧烤野餐", "page": 112, "pos": "n. / v.", "phonetic": "", "chinese": "户外烧烤；（户外烧烤用的）烤肉架", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-256", "unit": "Unit 3", "book": "必修一", "number": 256, "english": "sticky", "query": "sticky", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 112, "pos": "adj. / n.", "phonetic": "", "chinese": "黏性的，涂有黏性物质的；（皮肤因热而）黏湿的", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-257", "unit": "Unit 3", "book": "必修一", "number": 257, "english": "adult", "query": "adult", "chinese_textbook": "成人，成年人", "page": 112, "pos": "n. / adj. / v.", "phonetic": "", "chinese": "成年人或动物；成年的，发育成熟的", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-258", "unit": "Unit 3", "book": "必修一", "number": 258, "english": "lantern", "query": "lantern", "chinese_textbook": "灯笼，提灯", "page": 112, "pos": "n.", "phonetic": "", "chinese": "灯笼，提灯；（灯塔上的）灯室", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-259", "unit": "Unit 3", "book": "必修一", "number": 259, "english": "turkey", "query": "turkey", "chinese_textbook": "火鸡", "page": 112, "pos": "n.", "phonetic": "", "chinese": "火鸡；火鸡肉", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-260", "unit": "Unit 3", "book": "必修一", "number": 260, "english": "congratulation", "query": "congratulation", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 112, "pos": "n.", "phonetic": "", "chinese": "恭喜，祝贺；恭贺，贺辞", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-261", "unit": "Unit 3", "book": "必修一", "number": 261, "english": "decorate", "query": "decorate", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 112, "pos": "v.", "phonetic": "", "chinese": "装饰，装点；粉刷，装修", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-262", "unit": "Unit 3", "book": "必修一", "number": 262, "english": "tradition tro’ dyfan", "query": "tradition tro’ dyfan", "chinese_textbook": "传统", "page": 112, "pos": "", "phonetic": "", "chinese": "传统", "source": "教材Excel", "section": "Topic Talk"}, {"id": "Unit 3-263", "unit": "Unit 3", "book": "必修一", "number": 263, "english": "monster", "query": "monster", "chinese_textbook": "怪兽，怪物", "page": 112, "pos": "n. / adj. / v.", "phonetic": "", "chinese": "怪兽，怪物；残忍的人，恶魔", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-264", "unit": "Unit 3", "book": "必修一", "number": 264, "english": "immediately", "query": "immediately", "chinese_textbook": "即刻，马上", "page": 112, "pos": "adv. / conj.", "phonetic": "", "chinese": "立即，马上；紧接地，紧靠地", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-265", "unit": "Unit 3", "book": "必修一", "number": 265, "english": "gathering", "query": "gathering", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 112, "pos": "n. / v.", "phonetic": "", "chinese": "聚集，聚会；搜集，采集", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-266", "unit": "Unit 3", "book": "必修一", "number": 266, "english": "sportsmanship", "query": "sportsmanship", "chinese_textbook": "体育精神", "page": 112, "pos": "n.", "phonetic": "", "chinese": "体育精神，运动员风范；体育精神", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-267", "unit": "Unit 3", "book": "必修一", "number": 267, "english": "bronze", "query": "bronze", "chinese_textbook": "铀", "page": 112, "pos": "n. / adj. / v.", "phonetic": "", "chinese": "青铜；青铜色，古铜色", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-268", "unit": "Unit 3", "book": "必修一", "number": 268, "english": "medal", "query": "medal medy", "chinese_textbook": "寺奖牌；勋章", "page": 112, "pos": "", "phonetic": "", "chinese": "寺奖牌；勋章", "source": "教材Excel", "section": "Topic Talk"}, {"id": "Unit 3-269", "unit": "Unit 3", "book": "必修一", "number": 269, "english": "response", "query": "response", "chinese_textbook": "回答，答复", "page": 112, "pos": "n.", "phonetic": "", "chinese": "反应，响应；（口头或书面的）回复，答复", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-270", "unit": "Unit 3", "book": "必修一", "number": 270, "english": "gesture", "query": "gesture", "chinese_textbook": "姿态；手势；姿势", "page": 112, "pos": "n. / v.", "phonetic": "", "chinese": "手势，姿势；姿态，表示", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-271", "unit": "Unit 3", "book": "必修一", "number": 271, "english": "take advantage of sth", "query": "take advantage of sth", "chinese_textbook": "利用其物", "page": 112, "pos": "", "phonetic": "", "chinese": "利用某种情况中的好处：指在某种情况下充分利用某物或某种机会；利用", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-272", "unit": "Unit 3", "book": "必修一", "number": 272, "english": "defend", "query": "defend", "chinese_textbook": "保护，保卫", "page": 112, "pos": "v.", "phonetic": "", "chinese": "保卫，防御；捍卫，维护", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-273", "unit": "Unit 3", "book": "必修一", "number": 273, "english": "flexibility", "query": "flexibility", "chinese_textbook": "灵活性", "page": 112, "pos": "n.", "phonetic": "", "chinese": "灵活性；弹性，柔性", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-274", "unit": "Unit 3", "book": "必修一", "number": 274, "english": "snack", "query": "snack", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 112, "pos": "n. / v.", "phonetic": "", "chinese": "零食，点心，小吃；快餐", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-275", "unit": "Unit 3", "book": "必修一", "number": 275, "english": "no", "query": "no", "chinese_textbook": "正餐以外的)小吃，点心", "page": 112, "pos": "adv. / n. / int. / adj.", "phonetic": "", "chinese": "不，完全不；否定的回答", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-276", "unit": "Unit 3", "book": "必修一", "number": 276, "english": "put up", "query": "put up", "chinese_textbook": "张贴", "page": 112, "pos": "", "phonetic": "", "chinese": "放置，储存：将物品放置在容器或储藏室中；准备好以便以后使用", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-277", "unit": "Unit 3", "book": "必修一", "number": 277, "english": "decoration", "query": "decoration", "chinese_textbook": "装饰物", "page": 112, "pos": "n.", "phonetic": "", "chinese": "装饰，装饰品；勋章，奖章", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-278", "unit": "Unit 3", "book": "必修一", "number": 278, "english": "let off", "query": "let off", "chinese_textbook": "使某物爆炸", "page": 112, "pos": "", "phonetic": "", "chinese": "允许（某人）下车；宽恕", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-279", "unit": "Unit 3", "book": "必修一", "number": 279, "english": "account", "query": "account", "chinese_textbook": "描述，报道", "page": 112, "pos": "n. / v.", "phonetic": "", "chinese": "账户，户头；客户，老主顾", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-280", "unit": "Unit 3", "book": "必修一", "number": 280, "english": "summarise", "query": "summarise", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 112, "pos": "vt.", "phonetic": "", "chinese": "概括（等于 summarize）；相加", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-281", "unit": "Unit 3", "book": "必修一", "number": 281, "english": "host", "query": "host", "chinese_textbook": "主人；东道主；主持人", "page": 112, "pos": "n. / v.", "phonetic": "", "chinese": "主人；主持人", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-282", "unit": "Unit 3", "book": "必修一", "number": 282, "english": "sweep", "query": "sweep .", "chinese_textbook": "打扫", "page": 112, "pos": "", "phonetic": "", "chinese": "下摆；打扫", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-283", "unit": "Unit 3", "book": "必修一", "number": 283, "english": "sweep away", "query": "sweep away IR", "chinese_textbook": "清除", "page": 112, "pos": "", "phonetic": "", "chinese": "清除", "source": "教材Excel", "section": "Topic Talk"}, {"id": "Unit 3-284", "unit": "Unit 3", "book": "必修一", "number": 284, "english": "character", "query": "character", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 112, "pos": "n. / v.", "phonetic": "", "chinese": "性格，品质；特色，特征", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-285", "unit": "Unit 3", "book": "必修一", "number": 285, "english": "attach", "query": "attach . IG", "chinese_textbook": "固定；附上", "page": 112, "pos": "", "phonetic": "", "chinese": "固定；附上", "source": "教材Excel", "section": "Topic Talk"}, {"id": "Unit 3-286", "unit": "Unit 3", "book": "必修一", "number": 286, "english": "expectant", "query": "expectant", "chinese_textbook": "期待的，期望的", "page": 112, "pos": "adj. / n.", "phonetic": "", "chinese": "期待的；怀孕的", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-287", "unit": "Unit 3", "book": "必修一", "number": 287, "english": "scare", "query": "scare vz. IFIE", "chinese_textbook": "使()", "page": 112, "pos": "", "phonetic": "", "chinese": "使()", "source": "教材Excel", "section": "Topic Talk"}, {"id": "Unit 3-288", "unit": "Unit 3", "book": "必修一", "number": 288, "english": "scare sb sth away", "query": "scare sb sth away", "chinese_textbook": "把……咱跑", "page": 112, "pos": "", "phonetic": "", "chinese": "把……咱跑", "source": "教材Excel", "section": "Topic Talk"}, {"id": "Unit 3-289", "unit": "Unit 3", "book": "必修一", "number": 289, "english": "flight Mlart", "query": "flight Mlart", "chinese_textbook": "航班", "page": 112, "pos": "", "phonetic": "", "chinese": "航班", "source": "教材Excel", "section": "Topic Talk"}, {"id": "Unit 3-290", "unit": "Unit 3", "book": "必修一", "number": 290, "english": "wine", "query": "wine", "chinese_textbook": "葡萄酒", "page": 112, "pos": "n. / v.", "phonetic": "", "chinese": "葡萄酒，果蔬酒；深紫红色", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-291", "unit": "Unit 3", "book": "必修一", "number": 291, "english": "surround", "query": "surround", "chinese_textbook": "环绕，围绕", "page": 112, "pos": "v. / n.", "phonetic": "", "chinese": "围绕，环绕；（军队，警察等）包围", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-292", "unit": "Unit 3", "book": "必修一", "number": 292, "english": "accent", "query": "accent", "chinese_textbook": "口音", "page": 112, "pos": "n. / v.", "phonetic": "", "chinese": "口音，腔调，土音；着重点，强调", "source": "有道/DictionaryAPI", "section": "Topic Talk"}, {"id": "Unit 3-293", "unit": "Unit 3", "book": "必修一", "number": 293, "english": "hotpot hptppt", "query": "hotpot hptppt", "chinese_textbook": "火锅", "page": 113, "pos": "", "phonetic": "", "chinese": "火锅", "source": "教材Excel", "section": "Lesson 1"}, {"id": "Unit 3-294", "unit": "Unit 3", "book": "必修一", "number": 294, "english": "firecracker", "query": "firecracker", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 113, "pos": "n.", "phonetic": "", "chinese": "鞭炮，爆竹；杰出（或有吸引力）的人（或事物）", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-295", "unit": "Unit 3", "book": "必修一", "number": 295, "english": "retired", "query": "retired", "chinese_textbook": "退休的", "page": 113, "pos": "adj. / v.", "phonetic": "", "chinese": "退休的，退役的；（生活方式）隐居的，退隐的", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-296", "unit": "Unit 3", "book": "必修一", "number": 296, "english": "buzz", "query": "buzz", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 113, "pos": "v. / n. / adj.", "phonetic": "", "chinese": "发嗡嗡声，发蜂鸣声；匆忙走动", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-297", "unit": "Unit 3", "book": "必修一", "number": 297, "english": "joy", "query": "joy", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 113, "pos": "n. / v.", "phonetic": "", "chinese": "欢欣，高兴；使人高兴的人（或物），乐趣", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-298", "unit": "Unit 3", "book": "必修一", "number": 298, "english": "throughout", "query": "throughout", "chinese_textbook": "在整个期间，自始至终", "page": 113, "pos": "prep. / adv.", "phonetic": "", "chinese": "遍及，到处；自始至终，贯穿整个时期", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-299", "unit": "Unit 3", "book": "必修一", "number": 299, "english": "original", "query": "original", "chinese_textbook": "原先的，最早的，最初的", "page": 113, "pos": "adj. / n.", "phonetic": "", "chinese": "起初的，原先的；原作的，真迹的", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-300", "unit": "Unit 3", "book": "必修一", "number": 300, "english": "custom", "query": "custom", "chinese_textbook": "风俗，习惯；传统", "page": 113, "pos": "n. / adj.", "phonetic": "", "chinese": "风俗，习俗；习惯", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-301", "unit": "Unit 3", "book": "必修一", "number": 301, "english": "wedding", "query": "wedding", "chinese_textbook": "婚礼", "page": 113, "pos": "n. / v.", "phonetic": "", "chinese": "婚礼，结婚庆典；婚礼的", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-302", "unit": "Unit 3", "book": "必修一", "number": 302, "english": "greet", "query": "greet", "chinese_textbook": "问候，欢迎；打招呼", "page": 113, "pos": "v.", "phonetic": "", "chinese": "欢迎，迎接；对……作出反应", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-303", "unit": "Unit 3", "book": "必修一", "number": 303, "english": "beer", "query": "beer", "chinese_textbook": "啤酒", "page": 113, "pos": "n.", "phonetic": "", "chinese": "啤酒；一杯（或一瓶，一罐）啤酒", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-304", "unit": "Unit 3", "book": "必修一", "number": 304, "english": "teenager", "query": "teenager", "chinese_textbook": "对", "page": 113, "pos": "n.", "phonetic": "", "chinese": "青少年，十几岁的孩子（13到19岁之间的孩子）；青少年", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-305", "unit": "Unit 3", "book": "必修一", "number": 305, "english": "studio", "query": "studio", "chinese_textbook": "录音室", "page": 113, "pos": "n.", "phonetic": "", "chinese": "录音室，播音室，演播室；（电影）摄影棚，电影公司，电影制片厂", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-306", "unit": "Unit 3", "book": "必修一", "number": 306, "english": "as far as", "query": "as far as", "chinese_textbook": "就……而言", "page": 113, "pos": "", "phonetic": "", "chinese": "在……范围内：表示某事物的范围或限度；远到", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-307", "unit": "Unit 3", "book": "必修一", "number": 307, "english": "appropriately", "query": "appropriately", "chinese_textbook": "合适地，适当地", "page": 113, "pos": "adv.", "phonetic": "", "chinese": "适当地，恰当地；恰如其分", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-308", "unit": "Unit 3", "book": "必修一", "number": 308, "english": "specific", "query": "specific", "chinese_textbook": "具体的，特定的 »", "page": 113, "pos": "adj. / n.", "phonetic": "", "chinese": "明确的，具体的；特定的", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-309", "unit": "Unit 3", "book": "必修一", "number": 309, "english": "neat", "query": "neat", "chinese_textbook": "整洁的", "page": 113, "pos": "adj.", "phonetic": "", "chinese": "整齐的；爱整洁的", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-310", "unit": "Unit 3", "book": "必修一", "number": 310, "english": "suit sju", "query": "suit sju t", "chinese_textbook": "套装", "page": 113, "pos": "", "phonetic": "", "chinese": "套装", "source": "教材Excel", "section": "Lesson 1"}, {"id": "Unit 3-311", "unit": "Unit 3", "book": "必修一", "number": 311, "english": "jeans", "query": "jeans", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 113, "pos": "n.", "phonetic": "", "chinese": "牛仔裤；工装裤", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-312", "unit": "Unit 3", "book": "必修一", "number": 312, "english": "in general", "query": "in general", "chinese_textbook": "普遍地", "page": 113, "pos": "", "phonetic": "", "chinese": "通常，一般来说；通常", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-313", "unit": "Unit 3", "book": "必修一", "number": 313, "english": "pudding", "query": "pudding", "chinese_textbook": "布丁；甜食，甜点心", "page": 113, "pos": "n.", "phonetic": "", "chinese": "布丁（用大米、面包等做成的甜食）；（餐后）冷布丁（一种黏稠的乳脂状甜食）", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-314", "unit": "Unit 3", "book": "必修一", "number": 314, "english": "effort", "query": "effort . BHA", "chinese_textbook": "力气", "page": 113, "pos": "", "phonetic": "", "chinese": "力气", "source": "教材Excel", "section": "Lesson 1"}, {"id": "Unit 3-315", "unit": "Unit 3", "book": "必修一", "number": 315, "english": "make an effort", "query": "make an effort", "chinese_textbook": "尽力", "page": 113, "pos": "", "phonetic": "", "chinese": "努力，作出努力；努力", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-316", "unit": "Unit 3", "book": "必修一", "number": 316, "english": "represent", "query": "represent", "chinese_textbook": "代表", "page": 113, "pos": "v.", "phonetic": "", "chinese": "代表；为……代言（辩护）", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-317", "unit": "Unit 3", "book": "必修一", "number": 317, "english": "extend", "query": "extend we", "chinese_textbook": "提供，给予，表示", "page": 113, "pos": "", "phonetic": "", "chinese": "首先推广两个", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-318", "unit": "Unit 3", "book": "必修一", "number": 318, "english": "fortunate fo tfenst", "query": "fortunate fo tfenst", "chinese_textbook": "幸运的", "page": 113, "pos": "", "phonetic": "", "chinese": "幸运的", "source": "教材Excel", "section": "Lesson 1"}, {"id": "Unit 3-319", "unit": "Unit 3", "book": "必修一", "number": 319, "english": "memory", "query": "memory", "chinese_textbook": "记忆，回忆", "page": 113, "pos": "n.", "phonetic": "", "chinese": "记忆力，记性；记忆，回忆", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-320", "unit": "Unit 3", "book": "必修一", "number": 320, "english": "stocking", "query": "stocking", "chinese_textbook": "长简袜", "page": 113, "pos": "n. / v.", "phonetic": "", "chinese": "（女式）长筒袜；（装礼物用的）圣诞袜", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-321", "unit": "Unit 3", "book": "必修一", "number": 321, "english": "move in", "query": "move in", "chinese_textbook": "搬来(和某人)一起居住", "page": 113, "pos": "v.", "phonetic": "", "chinese": "搬进，迁入；逼近", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-322", "unit": "Unit 3", "book": "必修一", "number": 322, "english": "somehow", "query": "somehow", "chinese_textbook": "不知为什么", "page": 113, "pos": "adv.", "phonetic": "", "chinese": "以某种方式，用某种方法；由于某种不明原因，不知为什么", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-323", "unit": "Unit 3", "book": "必修一", "number": 323, "english": "slightly", "query": "slightly", "chinese_textbook": "略微，稍微", "page": 113, "pos": "adv.", "phonetic": "", "chinese": "稍微，轻微地；（指某人身材）纤弱地，瘦小地", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-324", "unit": "Unit 3", "book": "必修一", "number": 324, "english": "pole", "query": "pole", "chinese_textbook": "地极，北/南极", "page": 113, "pos": "n. / v.", "phonetic": "", "chinese": "杆，柱；地极", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-325", "unit": "Unit 3", "book": "必修一", "number": 325, "english": "envelope", "query": "envelope", "chinese_textbook": "信封", "page": 113, "pos": "n.", "phonetic": "", "chinese": "信封，封皮；气囊", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-326", "unit": "Unit 3", "book": "必修一", "number": 326, "english": "stuff . 23- ---", "query": "stuff . 23- --- UI", "chinese_textbook": "填，塞", "page": 113, "pos": "", "phonetic": "", "chinese": "填，塞", "source": "教材Excel", "section": "Lesson 1"}, {"id": "Unit 3-327", "unit": "Unit 3", "book": "必修一", "number": 327, "english": "lap", "query": "lap", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 113, "pos": "n. / v.", "phonetic": "", "chinese": "（人坐下时的）大腿面，膝上；（比赛中的）一圈", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-328", "unit": "Unit 3", "book": "必修一", "number": 328, "english": "frosty", "query": "frosty", "chinese_textbook": "严寒的 68)", "page": 113, "pos": "adj.", "phonetic": "", "chinese": "严寒的，霜冻的；覆盖着霜的，结霜的", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-329", "unit": "Unit 3", "book": "必修一", "number": 329, "english": "patience", "query": "patience", "chinese_textbook": "耐心；68)", "page": 113, "pos": "n.", "phonetic": "", "chinese": "耐心；耐性", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-330", "unit": "Unit 3", "book": "必修一", "number": 330, "english": "over and over", "query": "over and over", "chinese_textbook": "再三地，重复地", "page": 113, "pos": "", "phonetic": "", "chinese": "反复；再三", "source": "有道/DictionaryAPI", "section": "Lesson 1"}, {"id": "Unit 3-331", "unit": "Unit 3", "book": "必修一", "number": 331, "english": "eve", "query": "eve iv", "chinese_textbook": "严前多;前一天", "page": 113, "pos": "", "phonetic": "", "chinese": "严前多；前一天", "source": "教材Excel", "section": "Lesson 2"}, {"id": "Unit 3-332", "unit": "Unit 3", "book": "必修一", "number": 332, "english": "branch", "query": "branch", "chinese_textbook": "树枝 68)", "page": 113, "pos": "n. / v.", "phonetic": "", "chinese": "树枝，分枝；分支机构，分店", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 3-333", "unit": "Unit 3", "book": "必修一", "number": 333, "english": "plate", "query": "plate", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 113, "pos": "n. / v.", "phonetic": "", "chinese": "盘，碟；一盘（食物）", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 3-334", "unit": "Unit 3", "book": "必修一", "number": 334, "english": "behaviour", "query": "behaviour", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 113, "pos": "n.", "phonetic": "", "chinese": "行为，举止，态度；活动方式，特点，特性", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 3-335", "unit": "Unit 3", "book": "必修一", "number": 335, "english": "whisper", "query": "whisper", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 113, "pos": "v. / n.", "phonetic": "", "chinese": "耳语，低语，小声说；（私下或秘密地）传说（某事），谣传", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 3-336", "unit": "Unit 3", "book": "必修一", "number": 336, "english": "merry", "query": "merry", "chinese_textbook": "快乐的", "page": 113, "pos": "adj.", "phonetic": "", "chinese": "愉快的，高兴的；令人愉快的", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 3-337", "unit": "Unit 3", "book": "必修一", "number": 337, "english": "ballet", "query": "ballet", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 113, "pos": "n.", "phonetic": "", "chinese": "芭蕾舞剧；芭蕾舞团", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 3-338", "unit": "Unit 3", "book": "必修一", "number": 338, "english": "roll", "query": "roll ve", "chinese_textbook": "使成简形()；—%；面包卷", "page": 113, "pos": "", "phonetic": "", "chinese": "主动横摇减摇装置", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 3-339", "unit": "Unit 3", "book": "必修一", "number": 339, "english": "catch", "query": "catch", "chinese_textbook": "’s；遇到某人的目光；吸引某人的注意", "page": 113, "pos": "v. / n.", "phonetic": "", "chinese": "接住；抓住，握住", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 3-340", "unit": "Unit 3", "book": "必修一", "number": 340, "english": "wave", "query": "wave", "chinese_textbook": "挥手；招手", "page": 113, "pos": "v. / n.", "phonetic": "", "chinese": "挥手；挥手示意", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 3-341", "unit": "Unit 3", "book": "必修一", "number": 341, "english": "affair", "query": "affair", "chinese_textbook": "事件 69)", "page": 113, "pos": "n.", "phonetic": "", "chinese": "公共事务，政治事务；事情，事件", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 3-342", "unit": "Unit 3", "book": "必修一", "number": 342, "english": "swallow", "query": "swallow", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 113, "pos": "v. / n.", "phonetic": "", "chinese": "吞下，咽下；（由于紧张等）做吞咽动作，咽口水", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 3-343", "unit": "Unit 3", "book": "必修一", "number": 343, "english": "pass away", "query": "pass away", "chinese_textbook": "去世 69)", "page": 113, "pos": "", "phonetic": "", "chinese": "去世：指生命的终结，死亡；消失：指逐渐离开或消失", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 3-344", "unit": "Unit 3", "book": "必修一", "number": 344, "english": "no longer", "query": "no longer", "chinese_textbook": "不再 G69)", "page": 113, "pos": "", "phonetic": "", "chinese": "不再，不再是，不再存在；不再", "source": "有道/DictionaryAPI", "section": "Lesson 2"}, {"id": "Unit 3-345", "unit": "Unit 3", "book": "必修一", "number": 345, "english": "event", "query": "event", "chinese_textbook": "事件，活动", "page": 113, "pos": "n.", "phonetic": "", "chinese": "事件，大事；社交场合，既定活动", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 3-346", "unit": "Unit 3", "book": "必修一", "number": 346, "english": "description", "query": "description", "chinese_textbook": "描述，描写", "page": 113, "pos": "n.", "phonetic": "", "chinese": "描述，形容，说明；类型", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 3-347", "unit": "Unit 3", "book": "必修一", "number": 347, "english": "awesome", "query": "awesome", "chinese_textbook": "©；很好的", "page": 113, "pos": "adj.", "phonetic": "", "chinese": "让人惊叹的，令人敬畏的；非常棒的，极佳的", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 3-348", "unit": "Unit 3", "book": "必修一", "number": 348, "english": "downstairs", "query": "downstairs", "chinese_textbook": "往楼下，在楼下", "page": 113, "pos": "adv. / adj. / n.", "phonetic": "", "chinese": "顺楼梯而下，往楼下；在楼下", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 3-349", "unit": "Unit 3", "book": "必修一", "number": 349, "english": "nowhere", "query": "nowhere", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 113, "pos": "adv. / n. / adj.", "phonetic": "", "chinese": "无处，哪里都不；不可能看见（或找到）的", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 3-350", "unit": "Unit 3", "book": "必修一", "number": 350, "english": "select", "query": "select", "chinese_textbook": "挑选，选拔", "page": 113, "pos": "v. / adj.", "phonetic": "", "chinese": "选择，挑选；（在计算机屏幕上）选定", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 3-351", "unit": "Unit 3", "book": "必修一", "number": 351, "english": "album", "query": "album", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 113, "pos": "n.", "phonetic": "", "chinese": "唱片，专辑；相册，影集，集邮册", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 3-352", "unit": "Unit 3", "book": "必修一", "number": 352, "english": "calm", "query": "calm", "chinese_textbook": "& .()“A，)镇定", "page": 113, "pos": "adj. / n. / v.", "phonetic": "", "chinese": "镇静的，沉着的；平静的，稳定的", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 3-353", "unit": "Unit 3", "book": "必修一", "number": 353, "english": "calm down", "query": "calm down", "chinese_textbook": "冷静下来", "page": 113, "pos": "", "phonetic": "", "chinese": "冷静下来：变得不那么激动、紧张或生气；平静下来", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 3-354", "unit": "Unit 3", "book": "必修一", "number": 354, "english": "uniform", "query": "uniform z", "chinese_textbook": "制服", "page": 113, "pos": "", "phonetic": "", "chinese": "一致凸Z", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 3-355", "unit": "Unit 3", "book": "必修一", "number": 355, "english": "tear", "query": "tear", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 113, "pos": "v. / n.", "phonetic": "", "chinese": "撕碎，撕裂；撕破，划破", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 3-356", "unit": "Unit 3", "book": "必修一", "number": 356, "english": "cuisine", "query": "cuisine", "chinese_textbook": "（OCR 未识别到释义，请参照原书校对）", "page": 113, "pos": "n.", "phonetic": "", "chinese": "烹饪，风味；饭菜，菜肴", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 3-357", "unit": "Unit 3", "book": "必修一", "number": 357, "english": "thoroughly", "query": "thoroughly", "chinese_textbook": "完全地", "page": 113, "pos": "adv.", "phonetic": "", "chinese": "完全地，极度地；仔细地，认真地，彻底地", "source": "有道/DictionaryAPI", "section": "Lesson 3"}, {"id": "Unit 3-358", "unit": "Unit 3", "book": "必修一", "number": 358, "english": "humbly", "query": "humbly", "chinese_textbook": "谦虚地", "page": 113, "pos": "adv.", "phonetic": "", "chinese": "谦恭地，谦虚地；恭顺地", "source": "有道/DictionaryAPI", "section": "Lesson 3"}];
+    const STORAGE_KEY = "bnu_compulsory_1_unit_1_3_flashcards_stats_v2";
+
+    const state = {
+      mode: "study",
+      filter: "all",
+      direction: "en-cn",
+      order: "random",
+      showAnswer: true,
+      deck: [],
+      index: 0,
+      revealed: false,
+      checked: false,
+      selectedId: "",
+      options: [],
+      sessionCorrect: 0,
+      sessionWrong: 0,
+      sessionDone: 0,
+      wrongIds: [],
+      reviewingWrong: false,
+      stats: loadStats()
+    };
+
+    const els = {
+      sidebar: document.querySelector(".sidebar"),
+      sidebarToggle: document.getElementById("sidebarToggle"),
+      unitList: document.getElementById("unitList"),
+      tabBtns: [...document.querySelectorAll(".tab-btn")],
+      modeBtns: [...document.querySelectorAll(".mode-btn")],
+      orderSelect: document.getElementById("orderSelect"),
+      resetSessionBtn: document.getElementById("resetSessionBtn"),
+      pageTitle: document.getElementById("pageTitle"),
+      pageSubtitle: document.getElementById("pageSubtitle"),
+      progressBar: document.getElementById("progressBar"),
+      progressText: document.getElementById("progressText"),
+      cardUnit: document.getElementById("cardUnit"),
+      cardNumber: document.getElementById("cardNumber"),
+      promptTerm: document.getElementById("promptTerm"),
+      answerText: document.getElementById("answerText"),
+      optionsGrid: document.getElementById("optionsGrid"),
+      feedbackText: document.getElementById("feedbackText"),
+      studyToggle: document.getElementById("studyToggle"),
+      showAnswerToggle: document.getElementById("showAnswerToggle"),
+      studyActions: document.getElementById("studyActions"),
+      testActions: document.getElementById("testActions"),
+      wrongBtn: document.getElementById("wrongBtn"),
+      correctBtn: document.getElementById("correctBtn"),
+      dontKnowBtn: document.getElementById("dontKnowBtn"),
+      sessionRate: document.getElementById("sessionRate"),
+      sessionDone: document.getElementById("sessionDone"),
+      overallRate: document.getElementById("overallRate"),
+      overallTotal: document.getElementById("overallTotal"),
+      wrongCount: document.getElementById("wrongCount"),
+      wrongList: document.getElementById("wrongList"),
+      reviewWrongBtn: document.getElementById("reviewWrongBtn"),
+      searchInput: document.getElementById("searchInput"),
+      wordRows: document.getElementById("wordRows")
+    };
+
+    function loadStats() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveStats() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.stats));
+    }
+
+    function pct(part, whole) {
+      return whole ? Math.round((part / whole) * 100) + "%" : "0%";
+    }
+
+    function getUnits() {
+      const count = predicate => WORDS.filter(predicate).length;
+      const list = [{ key: "all", label: "全部词汇", count: WORDS.length, level: "parent" }];
+      ["Unit 1", "Unit 2", "Unit 3"].forEach(unit => {
+        list.push({ key: `unit:${unit}`, label: `${unit} 全部`, count: count(word => word.unit === unit), level: "parent" });
+        [...new Set(WORDS.filter(word => word.unit === unit).map(word => word.section))].forEach(section => {
+          list.push({ key: `section:${unit}:${section}`, label: section, count: count(word => word.unit === unit && word.section === section), level: "child" });
+        });
+      });
+      return list;
+    }
+
+    function filteredWords() {
+      if (state.filter === "all") return [...WORDS];
+      const [kind, value, section] = state.filter.split(":");
+      if (kind === "unit") return WORDS.filter(word => word.unit === value);
+      if (kind === "section") return WORDS.filter(word => word.unit === value && word.section === section);
+      return [...WORDS];
+    }
+
+    function shuffled(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function resetDeck(words = filteredWords()) {
+      state.reviewingWrong = false;
+      state.deck = state.order === "random" ? shuffled(words) : [...words];
+      state.index = 0;
+      state.revealed = state.mode === "study" && state.showAnswer;
+      state.checked = false;
+      state.selectedId = "";
+      makeOptions();
+      render();
+    }
+
+    function currentWord() {
+      return state.deck[state.index] || null;
+    }
+
+    function promptFor(word) {
+      return state.direction === "en-cn" ? word.english : word.chinese;
+    }
+
+    function answerFor(word) {
+      return state.direction === "en-cn" ? word.chinese : word.english;
+    }
+
+    function posFor(word) {
+      return word.pos || "词性待校";
+    }
+
+    function choiceText(word) {
+      return answerFor(word);
+    }
+
+    function makeOptions() {
+      const word = currentWord();
+      if (!word) {
+        state.options = [];
+        return;
+      }
+      const optionSource = state.reviewingWrong ? WORDS : filteredWords();
+      const pool = shuffled(optionSource.filter(item => item.id !== word.id));
+      state.options = shuffled([word, ...pool.slice(0, 3)]);
+    }
+
+    function ensureWordStats(id) {
+      state.stats[id] ||= { correct: 0, wrong: 0 };
+      return state.stats[id];
+    }
+
+    function grade(isCorrect, options = { advance: true }) {
+      const word = currentWord();
+      if (!word) return;
+      const stats = ensureWordStats(word.id);
+      if (isCorrect) {
+        stats.correct += 1;
+        state.sessionCorrect += 1;
+      } else {
+        stats.wrong += 1;
+        state.sessionWrong += 1;
+        if (!state.wrongIds.includes(word.id)) state.wrongIds.push(word.id);
+      }
+      state.sessionDone += 1;
+      saveStats();
+      if (options.advance && state.index < state.deck.length - 1) {
+        state.index += 1;
+        state.revealed = state.mode === "study" && state.showAnswer;
+        state.checked = false;
+        state.selectedId = "";
+        makeOptions();
+      } else if (options.advance) {
+        state.revealed = true;
+      }
+      render();
+    }
+
+    function nextCard() {
+      if (state.index < state.deck.length - 1) {
+        state.index += 1;
+        state.revealed = state.mode === "study" && state.showAnswer;
+        state.checked = false;
+        state.selectedId = "";
+        makeOptions();
+        render();
+      } else {
+        render();
+      }
+    }
+
+    function chooseOption(optionId) {
+      if (state.checked) return;
+      const word = currentWord();
+      if (!word) return;
+      state.selectedId = optionId;
+      state.checked = true;
+      state.revealed = true;
+      grade(optionId === word.id, { advance: false });
+      window.setTimeout(nextCard, 650);
+    }
+
+    function dontKnow() {
+      if (state.checked) return;
+      const word = currentWord();
+      if (!word) return;
+      state.selectedId = "";
+      state.checked = true;
+      state.revealed = true;
+      grade(false, { advance: false });
+      window.setTimeout(nextCard, 650);
+    }
+
+    function setUnit(filter) {
+      state.filter = filter;
+      resetSession();
+      els.sidebar.classList.remove("open");
+    }
+
+    function resetSession() {
+      state.sessionCorrect = 0;
+      state.sessionWrong = 0;
+      state.sessionDone = 0;
+      state.wrongIds = [];
+      resetDeck();
+    }
+
+    function reviewWrong() {
+      const wrongWords = state.wrongIds
+        .map(id => WORDS.find(word => word.id === id))
+        .filter(Boolean);
+      if (!wrongWords.length) return;
+      state.reviewingWrong = true;
+      state.sessionCorrect = 0;
+      state.sessionWrong = 0;
+      state.sessionDone = 0;
+      state.deck = state.order === "random" ? shuffled(wrongWords) : wrongWords;
+      state.index = 0;
+      state.revealed = state.mode === "study" && state.showAnswer;
+      state.checked = false;
+      state.selectedId = "";
+      makeOptions();
+      render();
+    }
+
+    function renderUnits() {
+      els.unitList.innerHTML = "";
+      getUnits().forEach(unit => {
+        const btn = document.createElement("button");
+        btn.className = `unit-btn ${unit.level || "parent"}` + (state.filter === unit.key ? " active" : "");
+        btn.dataset.unit = unit.key;
+        btn.innerHTML = `<span>${unit.label}</span><span class="count-pill">${unit.count}</span>`;
+        btn.addEventListener("click", () => setUnit(unit.key));
+        els.unitList.appendChild(btn);
+      });
+    }
+
+    function renderCard() {
+      const word = currentWord();
+      if (!word) {
+        els.cardUnit.textContent = "Unit";
+        els.cardNumber.textContent = "#";
+        els.promptTerm.textContent = "没有词汇";
+        els.answerText.textContent = "";
+        return;
+      }
+      document.querySelector(".flashcard").classList.toggle("test-mode", state.mode === "test");
+      els.cardUnit.textContent = `${word.unit} · ${word.section || word.book}`;
+      els.cardNumber.textContent = `#${word.number}`;
+      els.promptTerm.textContent = promptFor(word);
+      els.promptTerm.className = "prompt-term" + (promptFor(word).length > 42 ? " long" : "");
+      els.answerText.textContent = state.revealed ? answerFor(word) : " ";
+      els.answerText.className = "answer" + (state.revealed ? " revealed" : "");
+      els.optionsGrid.hidden = state.mode !== "test";
+      els.studyToggle.hidden = state.mode !== "study";
+      els.studyActions.hidden = state.mode !== "study";
+      els.testActions.hidden = state.mode !== "test";
+      if (state.mode === "study" && state.revealed && state.direction === "en-cn") {
+        els.answerText.innerHTML = `<span class="pos-chip">${posFor(word)}</span><br>${answerFor(word)}`;
+      } else if (state.mode === "study" && state.revealed) {
+        els.answerText.innerHTML = `${answerFor(word)} <span class="pos-chip">${posFor(word)}</span>`;
+      } else if (state.mode === "test") {
+        els.answerText.textContent = state.checked ? `正确答案：${answerFor(word)}` : (state.direction === "en-cn" ? "选择正确的中文释义" : "选择对应的英文");
+        els.answerText.className = "answer" + (state.checked ? " revealed" : "");
+      }
+      renderOptions(word);
+      renderFeedback(word);
+    }
+
+    function renderOptions(word) {
+      els.optionsGrid.innerHTML = "";
+      state.options.forEach(option => {
+        const btn = document.createElement("button");
+        const isCorrect = option.id === word.id;
+        const isSelected = option.id === state.selectedId;
+        btn.className = "option-btn";
+        if (state.checked && isCorrect) btn.classList.add("correct-option");
+        if (state.checked && isSelected && !isCorrect) btn.classList.add("wrong-option");
+        if (!state.checked && isSelected) btn.classList.add("selected");
+        btn.textContent = choiceText(option);
+        btn.disabled = state.checked;
+        btn.addEventListener("click", () => chooseOption(option.id));
+        els.optionsGrid.appendChild(btn);
+      });
+    }
+
+    function renderFeedback(word) {
+      els.feedbackText.className = "feedback";
+      if (state.mode !== "test") {
+        els.feedbackText.textContent = "";
+        return;
+      }
+      if (!state.checked) {
+        els.feedbackText.textContent = state.direction === "en-cn" ? `词性：${posFor(word)}` : "从四个选项里选择对应英文";
+        return;
+      }
+      const correct = state.selectedId === word.id;
+      els.feedbackText.classList.add(correct ? "good" : "bad");
+      els.feedbackText.textContent = correct ? "答对了" : "已加入本次错词";
+    }
+
+    function renderProgress() {
+      const total = state.deck.length;
+      const current = total ? Math.min(state.index + 1, total) : 0;
+      const width = total ? (state.sessionDone / total) * 100 : 0;
+      els.progressBar.style.width = `${Math.min(width, 100)}%`;
+      els.progressText.textContent = `${current} / ${total}`;
+      const active = getUnits().find(unit => unit.key === state.filter);
+      const title = state.reviewingWrong ? "复习本次错词" : (active ? active.label : "全部词汇");
+      els.pageTitle.textContent = title;
+      const count = state.reviewingWrong ? state.deck.length : filteredWords().length;
+      els.pageSubtitle.textContent = `${count} 个词 · ${state.mode === "study" ? "学习" : "四选一测试"} · ${state.order === "random" ? "随机" : "顺序"}`;
+    }
+
+    function renderStats() {
+      const allStats = Object.values(state.stats);
+      const totalCorrect = allStats.reduce((sum, item) => sum + (item.correct || 0), 0);
+      const totalWrong = allStats.reduce((sum, item) => sum + (item.wrong || 0), 0);
+      const total = totalCorrect + totalWrong;
+      els.overallRate.textContent = pct(totalCorrect, total);
+      els.overallTotal.textContent = total;
+      els.sessionRate.textContent = pct(state.sessionCorrect, state.sessionDone);
+      els.sessionDone.textContent = state.sessionDone;
+      els.wrongCount.textContent = state.wrongIds.length;
+    }
+
+    function renderWrongList() {
+      const words = state.wrongIds
+        .map(id => WORDS.find(word => word.id === id))
+        .filter(Boolean);
+      els.wrongList.innerHTML = "";
+      if (!words.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "本次还没有错词";
+        els.wrongList.appendChild(empty);
+        return;
+      }
+      words.forEach(word => {
+        const item = document.createElement("div");
+        item.className = "wrong-item";
+        item.innerHTML = `<strong>${word.english} · ${posFor(word)}</strong><span>${word.chinese}</span>`;
+        els.wrongList.appendChild(item);
+      });
+    }
+
+    function renderRows() {
+      const query = els.searchInput.value.trim().toLowerCase();
+      const rows = filteredWords()
+        .filter(word => {
+          if (!query) return true;
+          return word.english.toLowerCase().includes(query) || word.chinese.toLowerCase().includes(query);
+        })
+        .slice(0, 220);
+
+      els.wordRows.innerHTML = "";
+      rows.forEach(word => {
+        const stats = ensureWordStats(word.id);
+        const total = stats.correct + stats.wrong;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${word.unit}<br><span style="color:var(--muted); font-size:12px;">${word.section || ""}</span></td>
+          <td><strong>${word.english}</strong></td>
+          <td>${posFor(word)}</td>
+          <td>${word.chinese}</td>
+          <td>${total ? pct(stats.correct, total) : "-"}</td>
+        `;
+        els.wordRows.appendChild(tr);
+      });
+    }
+
+    function render() {
+      renderUnits();
+      renderCard();
+      renderProgress();
+      renderStats();
+      renderWrongList();
+      renderRows();
+      els.showAnswerToggle.checked = state.showAnswer;
+      els.reviewWrongBtn.disabled = state.wrongIds.length === 0;
+    }
+
+    els.tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        els.tabBtns.forEach(item => {
+          const active = item === btn;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        state.revealed = state.mode === "study" && state.showAnswer;
+        state.checked = false;
+        state.selectedId = "";
+        makeOptions();
+        render();
+      });
+    });
+
+    els.modeBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.direction = btn.dataset.direction;
+        els.modeBtns.forEach(item => item.classList.toggle("active", item === btn));
+        state.revealed = state.mode === "study" && state.showAnswer;
+        state.checked = false;
+        state.selectedId = "";
+        makeOptions();
+        render();
+      });
+    });
+
+    els.orderSelect.addEventListener("change", event => {
+      state.order = event.target.value;
+      resetDeck();
+    });
+    els.sidebarToggle.addEventListener("click", () => {
+      els.sidebar.classList.toggle("open");
+    });
+    els.resetSessionBtn.addEventListener("click", resetSession);
+    els.correctBtn.addEventListener("click", () => grade(true));
+    els.wrongBtn.addEventListener("click", () => grade(false));
+    els.dontKnowBtn.addEventListener("click", dontKnow);
+    els.reviewWrongBtn.addEventListener("click", reviewWrong);
+    els.searchInput.addEventListener("input", renderRows);
+    els.showAnswerToggle.addEventListener("change", event => {
+      state.showAnswer = event.target.checked;
+      state.revealed = state.mode === "study" && state.showAnswer;
+      render();
+    });
+
+    resetDeck();
+  </script>
+</body>
+</html>
